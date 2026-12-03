@@ -280,9 +280,17 @@
 
 ## 数据库 Schema
 
-> 字段定义见 `shared/database/schema.sql`
-> - 核心表：`quick_pass_worlds`、`quick_pass_characters`、`mission_progress`
-> - 扩展字段：`novels` 表的快穿/穿书专用字段
+> 字段定义见 `shared/database/schema.sql`。快穿**没有专用表**，用现有的两张表承载：
+>
+> | 要存的东西 | 存到哪 |
+> |------|------|
+> | 世界进度（第几个世界、世界名、难度） | `system_tasks.world_id`（同 id 即同世界）+ `task_name` / `difficulty_level` |
+> | 任务（目标、判定标准、奖励、惩罚） | `system_tasks`：`task_type` / `task_description` / `success_criteria` / `reward_*` / `punishment_description` |
+> | 任务状态（进行中 / 完成 / 失败） | `system_tasks.status`；完成时写 `completion_chapter` |
+> | 每世界的角色 | `characters`（`novel_id` + `frameworks` 里按 `world_id` 分组，或 `content` 里标注世界名） |
+> | 感情线进度 | `romance_lines`（每个世界一对可写一行，用 `romance_pair` 区分） |
+>
+> 不要新建表；也不要写 `quick_pass_worlds` / `mission_progress` 这类名字，schema 里没有。
 
 ---
 

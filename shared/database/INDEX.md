@@ -48,7 +48,55 @@ sqlite3 novels/<slug>/novel.db ".tables"
 
 `materials` / `user_preference` / `genre` / `genre_subtype` / `genre_templates` / `character_role` / `novel_genres` / `novel_frameworks` 八张表无对应流程，不得写入（`novel_frameworks` 已标为暂不使用，女频金手指写 `frameworks.gold_finger_*`）。
 
-## 四、降级（环境无 sqlite3）
+## 四、规划产物 → 列名映射
+
+三个框架 Agent（worldbuilder / charactercraft / plotarchitect）用**中文标签**输出，
+数据库列名是**英文**。入库时按此表转换，不要自己猜列名。
+
+### charactercraft → `characters`
+
+| 输出标签 | 列 | 说明 |
+|----------|-----|------|
+| 姓名 | `name` | |
+| 性格缺陷 | `personality_flaw` | |
+| 价值观底线 | `core_value` | |
+| 内心恐惧 | `inner_fear` | |
+| 成长弧光 | `growth_arc_type` + `arc_change` + `has_growth_arc=1` | 类型、变化描述、是否推进 |
+| 背景 | `background` | |
+| 目标 | `motivation` | |
+| 角色类型（女频） | `personality_type` | 野心型/独立型/复杂型/成长型 |
+| 独立目标（女性角色/配角） | `has_own_goal=1` + `primary_focus` | |
+| 自己的选择（女性角色） | `has_own_judgment=1` | |
+| 情感独立（女频） | `emotional_independence` | |
+| 底线（女性角色） | `core_value` | |
+| 反派类型 | `antagonist_type` | 智慧型/傲慢型/阴险型/立场型 |
+| 嘲讽风格 / 实际手段 | `manipulation_style` | 合并一列，写最短的概括 |
+| 反派智商 | `antagonist_intelligence_level` | 高/中/低 |
+| 配角类型 | `support_type` | ally/rival/complex/functional |
+| 自己的困境（配角） | `has_own_conflict=1` | |
+| 与主角的关系 | `relationship_with_mc` | equals/mc_dominant/subordinate |
+
+### worldbuilder → `frameworks`
+
+| 输出标签 | 列 |
+|----------|-----|
+| 世界结构 / 地理环境 / 核心规则 | `type='world_structure'`，`content` 合并写 |
+| 力量体系 | `type='power_system'`，`content` 写境界序列 |
+| 主要势力 | 另写 `factions`（`name` / `faction_type` / `ideology` / `resources` / `territory`） |
+
+### plotarchitect → `frameworks`
+
+| 输出标签 | 列 |
+|----------|-----|
+| 核心主题 / 主角核心目标 / 核心阻碍 | `type='plot_node'`，`category='main'` |
+| 开端 / 发展 / 高潮 / 结局（各节点） | 每个节点一行，`type='plot_node'`，`name` 写节点名 |
+| 伏笔 | `type='foreshadow'`，`status='pending'` |
+
+> 「阻碍」在 `characters` 里**没有对应列**，写进 `background` 或 `motivation` 的正文里。
+
+---
+
+## 五、降级（环境无 sqlite3）
 
 改用 `novels/<slug>/novel_state.md` 以表格形式维护同名字段，并在回复中明确标注"已降级为文件状态"。
 **禁止静默跳过状态记录**——跳过会导致长篇续写设定崩坏。
