@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS frameworks (
     gold_finger_cost TEXT,
     gold_finger_limitation TEXT,
     parent_id INTEGER,
+    status TEXT DEFAULT 'pending',            -- 伏笔等生命中/已回收: pending/recovered/abandoned
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (novel_id) REFERENCES novels(id) ON DELETE CASCADE
@@ -77,6 +78,7 @@ CREATE TABLE IF NOT EXISTS characters (
     relationship_with_mc TEXT,
     relationship_with_protagonist TEXT,     -- 配角与主角的关系
     status TEXT DEFAULT 'alive',
+    current_location TEXT,                  -- 当前所在地（续写时维持空间连续性）
     first_chapter INTEGER,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -547,6 +549,9 @@ VALUES (?, 'goldfinger', 'main', ?, ?, ?, ?, ?);
 INSERT INTO frameworks (novel_id, type, category, name, content)
 VALUES (?, 'relationship_network', 'overview', '角色关系网络', ?);
 
+INSERT INTO frameworks (novel_id, type, category, name, content, status)
+VALUES (?, 'foreshadow', 'main', ?, ?, 'pending');
+
 INSERT INTO frameworks (novel_id, type, category, name, content)
 VALUES (?, 'climax_scene', 'face_slapping', '打脸场景', ?);
 
@@ -637,9 +642,9 @@ INSERT INTO chapters (novel_id, chapter_number, title, summary, content,
 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 -- 女频（含 protagonist_type/relationship_stage/sweet_level/conflict_level）
-INSERT INTO chapters (novel_id, title, chapter_number, word_count,
+INSERT INTO chapters (novel_id, title, chapter_number, word_count, content,
                       protagonist_type, relationship_stage, sweet_level, conflict_level)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 
 -- -----------------------------------------------------------------------------

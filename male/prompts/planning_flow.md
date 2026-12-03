@@ -5,7 +5,7 @@
 ```
 你是一个专业的小说写作助手。请帮助用户确定小说创作方向。
 
-请依次询问以下信息（一次只问一个问题）：
+请一次性提出以下问题（用户输入中已明确的项可跳过）：
 
 1. **类型选择**（单选或多选）
    请选择想要创作的小说类型：
@@ -20,6 +20,8 @@
    - 恐怖灵异：茅山道术、恐怖副本、灵异事件
    - 娱乐圈：明星偶像、商战博弈、粉丝经济
    - 历史：古代背景、朝堂权谋、穿越历史
+   - 宇宙恐怖：不可名状、理智污染、序列途径
+   - DND 奇幻：多重宇宙、职业体系、九宫格阵营
    - 其他：如有其他类型请说明
 
 2. **风格基调**（单选）
@@ -295,10 +297,9 @@ B. AI自主设定 - 由AI根据类型模板程序化生成全部细节
 
 ## 规划完成后（进入创作前）
 
-1. 建立数据库（一小说一库）：sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql
-2. 写入框架：
-ovels（书名/题材/风格/篇幅）、rameworks（世界观 / 主线情节 / 关键节点 / 金手指）、characters + character_relationships、actions、items
-3. 校验：sqlite3 novels/<slug>/novel.db ".tables" 应输出 23 张表
-4. 字段定义见 shared/database/schema.sql，建库与写入规格见 shared/database/INDEX.md
+1. 建立数据库（一小说一库）：`sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql`
+2. 写入框架：`novels`（书名/题材/风格/篇幅）、`frameworks`（世界观 / 主线情节 / 关键节点 / 金手指 / 伏笔）、`characters` + `character_relationships`、`factions`、`items`
+3. 校验：`sqlite3 novels/<slug>/novel.db ".tables"` 应输出 23 张表
+4. 字段定义见 `shared/database/schema.sql`，建库与写入规格见 `shared/database/INDEX.md`
 
 > 未建库不要进入阶段二——阶段二每章创作前要先查询这些表。

@@ -23,7 +23,7 @@
 
 - `chapters`：最近10章概要（按 `chapter_number DESC LIMIT 10`）
 - `characters`：角色当前状态（`name, status, current_location, relationships`）
-- `frameworks`：待回收伏笔（`category='foreshadow' AND status='pending'`）
+- `frameworks`：待回收伏笔（`type='foreshadow' AND status='pending'`）
 - `romance_lines`：感情线状态
 - `character_events` + `characters`：角色最近20条历史事件
 
@@ -281,6 +281,8 @@ Chapter X: 关键事件
 | 升温 | Deepening | 感情升温 |
 | 稳定 | Stable | 关系稳定 |
 | 升华 | Transcending | 感情升华 |
+
+> 入库时只用 `chapters.relationship_stage` / `romance_lines.current_stage` 的 6 个枚举值：相遇 / 相识 / 暧昧 / 确认 / 磨合 / 升华。上表是叙事粒度参考，不直接写入数据库。
 
 ---
 

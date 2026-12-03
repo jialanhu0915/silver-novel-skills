@@ -40,8 +40,8 @@ sqlite3 novels/<slug>/novel.db ".tables"
 
 | 阶段 | 写入表 |
 |------|--------|
-| 阶段一末尾 | `novels`、`frameworks`、`characters`、`character_relationships`、`factions`、`items` |
-| 阶段二每章完成 | `chapters`（含正文）、`character_events`、`faction_events`、`item_events`、`relationship_events`；女频加 `romance_lines`，快穿加 `system_tasks` |
+| 阶段一末尾 | `novels`、`frameworks`（含 `status='pending'` 的伏笔）、`characters`、`character_relationships`、`factions`、`items` |
+| 阶段二每章完成 | `chapters`（含正文）、`character_events`、`faction_events`、`item_events`、`relationship_events`、`frameworks`（新埋伏笔 / 回收后改 `status='recovered'`）；女频加 `romance_lines`，快穿加 `system_tasks` |
 | 阶段三评测后 | `feedbacks`、`self_reflections` |
 
 `materials` / `user_preference` / `genre*` 三组无对应流程时不得写入。

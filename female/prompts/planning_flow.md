@@ -21,7 +21,9 @@
 4. 女尊：性别反转、女强世界、男色消费
 5. 快穿/穿书：系统流、攻略、多世界（任务由你确认）
 6. 悬疑恋爱：推理+感情、甜蜜惊悚
-7. 其他：如有其他类型请说明
+7. 古代言情：宅斗/宫斗/江湖、穿越重生
+8. 女频仙侠：师徒恋/仙魔恋、重生逆袭、硬核升级
+9. 其他：如有其他类型请说明
 ```
 
 ### 2. 主角模式选择
@@ -419,10 +421,9 @@ B. AI自主设定 - 由AI根据类型模板程序化生成全部细节
 
 ## 规划完成后（进入创作前）
 
-1. 建立数据库（一小说一库）：sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql
-2. 写入框架：
-ovels（书名/题材/风格/篇幅）、rameworks（世界观 / 主线情节 / 关键节点 / 金手指）、characters + character_relationships、actions、items
-3. 校验：sqlite3 novels/<slug>/novel.db ".tables" 应输出 23 张表
-4. 字段定义见 shared/database/schema.sql，建库与写入规格见 shared/database/INDEX.md
+1. 建立数据库（一小说一库）：`sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql`
+2. 写入框架：`novels`（书名/题材/风格/篇幅）、`frameworks`（世界观 / 感情线 / 关键节点 / 金手指 / 伏笔）、`characters` + `character_relationships`、`factions`、`items`、`romance_lines`
+3. 校验：`sqlite3 novels/<slug>/novel.db ".tables"` 应输出 23 张表
+4. 字段定义见 `shared/database/schema.sql`，建库与写入规格见 `shared/database/INDEX.md`
 
 > 未建库不要进入阶段二——阶段二每章创作前要先查询这些表。

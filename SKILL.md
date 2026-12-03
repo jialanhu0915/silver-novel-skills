@@ -146,7 +146,7 @@ description: Use when user wants to create AI-assisted web novels, including mal
 
 1. 使用 Read 工具加载 `female/prompts/INDEX.md`，选择质量评测流程
 2. **通用评测 Agent**：使用 Read 工具加载 `shared/agents/review/INDEX.md`，根据章节问题选择评测维度
-3. **女频专项评测 Agent**（按需）：使用 Read 工具加载 `female/agents/review/INDEX.md`，叠加男频没有的女性角色独立性 / 感情线质量 / BL / GL 专项评测
+3. **女频专项评测 Agent**（按需）：使用 Read 工具加载 `female/agents/review/INDEX.md`，叠加男频没有的男性角色独立性 / 感情线质量 / BL / GL 专项评测
 
 ---
 

@@ -361,8 +361,67 @@ def check_bare_md_refs() -> None:
                     add("P0", "dead-bare-ref", f"{rel(p)}:{lineno}", f"引用了不存在的 {name}")
 
 
+def check_control_chars() -> None:
+    """md 里不能有控制字符（典型来源：shell 把反引号当转义符）。"""
+    for p in md_files():
+        raw = p.read_text(encoding="utf-8")
+        for i, ch in enumerate(raw):
+            if ord(ch) < 9 or 11 <= ord(ch) <= 31:  # \t \n \r 以外的控制字符
+                lineno = raw.count("\n", 0, i) + 1
+                add("P0", "control-char", f"{rel(p)}:{lineno}", f"包含控制字符 {hex(ord(ch))}")
+                break
+
+
+def check_column_predicates() -> None:
+    """同一行的表名 + 列名（反引号列表 / col='值' / col IN）必须对得上 schema。"""
+    schema = (ROOT / "shared/database/schema.sql").read_text(encoding="utf-8")
+    tables: dict[str, set[str]] = {}
+    for m in re.finditer(r"CREATE TABLE IF NOT EXISTS (\w+)\s*\((.*?)\n\);", schema, re.S):
+        cols = set()
+        for line in m.group(2).splitlines():
+            cm = re.match(r"\s*([a-z_][a-z0-9_]*)\s+[A-Z]", line)
+            if cm:
+                cols.add(cm.group(1))
+        tables[m.group(1)] = cols
+
+    for p in md_files():
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            names = [n for n in re.findall(r"`(\w+)`", line) if n in tables]
+            if not names:
+                continue
+            cols: set[str] = set()
+            for n in names:  # 一行可能写 JOIN，列可能属于任一侧
+                cols |= tables[n]
+            candidates: set[str] = set()
+            for group in re.findall(r"`([a-z_][a-z0-9_,\s]*)`", line):
+                if "," in group:
+                    candidates |= {c.strip() for c in group.split(",") if c.strip()}
+            candidates |= set(re.findall(r"\b([a-z_][a-z0-9_]*)\s*=\s*'", line))
+            candidates |= set(re.findall(r"\b([a-z_][a-z0-9_]*)\s+IN\s*\(", line, re.I))
+            for col in sorted(candidates):
+                if col not in cols:
+                    add("P1", "schema-column", f"{rel(p)}:{lineno}", f"{names[0]}.{col} 在 schema 中不存在")
+
+
+def check_scene_menus() -> None:
+    """planning_flow 的类型菜单必须覆盖 genres/INDEX.md 的全部题材。"""
+    for branch in ("male", "female"):
+        idx = ROOT / branch / "templates" / "genres" / "INDEX.md"
+        flow = ROOT / branch / "prompts" / "planning_flow.md"
+        if not (idx.exists() and flow.exists()):
+            continue
+        names = [n.strip() for n in re.findall(r"(?m)^\|\s*`[^`]+`\s*\|\s*([^|]+?)\s*\|", idx.read_text(encoding="utf-8"))]
+        text = flow.read_text(encoding="utf-8")
+        seg = text.split("类型选择")[-1][:2500]
+        for name in names:
+            if not any(name == it or name in it or it in name for it in re.findall(r"[\u4e00-\u9fffA-Za-z()（）]+：", seg)):
+                items = [it.rstrip("：") for it in re.findall(r"[\u4e00-\u9fffA-Za-z()（）]+：", seg)]
+                if not any(it in name or name in it for it in items):
+                    add("P1", "genre-menu", rel(flow), f"类型菜单里没有题材「{name}」（genres/INDEX.md 有）")
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus):
         fn()
 
     if not violations:

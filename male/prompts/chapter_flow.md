@@ -21,7 +21,7 @@
 - `character_events` + `characters`：最近30条角色事件
 - `factions`：势力状态
 - `items`（JOIN `characters`）：物品状态及持有人
-- `frameworks`：待回收伏笔（`category='foreshadow' AND status='pending'`）
+- `frameworks`：待回收伏笔（`type='foreshadow' AND status='pending'`）
 
 ### 【数据库状态确认】
 
