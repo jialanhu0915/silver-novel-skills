@@ -117,11 +117,11 @@ def check_refs() -> None:
 # ---------------------------------------------------------------- C4 代码围栏
 def check_fences() -> None:
     for p in md_files():
-        lines = p.read_text(encoding="utf-8").splitlines()
+        lines = p.read_text(encoding="utf-8").split("\n")
         depth = 0
         opens: list[int] = []
         for i, line in enumerate(lines, 1):
-            if line.startswith("```"):
+            if re.match(r"^ {0,3}```", line):  # CommonMark 允许最多 3 空格缩进
                 if depth == 0:
                     opens.append(i)
                     depth = 1
@@ -583,8 +583,28 @@ def check_write_symmetry() -> None:
                 add("P1", "persist-field", f"{branch}/prompts", f"入库小节没有写到 chapters.{field}")
 
 
+def check_fence_heading_only() -> None:
+    """围栏块里如果只有标题没有其他内容，多半是围栏错位（标题本应在围栏外）。"""
+    for p in md_files():
+        lines = p.read_text(encoding="utf-8").split("\n")
+        start: int | None = None
+        body: list[str] = []
+        for i, line in enumerate(lines, 1):
+            if re.match(r"^ {0,3}```", line):
+                if start is None:
+                    start, body = i, []
+                else:
+                    content = [ln for ln in body if ln.strip()]
+                    if content and all(re.match(r"^#{1,6} ", ln) for ln in content):
+                        add("P1", "fence-heading-only", f"{rel(p)}:{start}", f"围栏里只有标题：{content[0][:40]!r}")
+                    start = None
+                continue
+            if start is not None:
+                body.append(line)
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment, check_write_symmetry):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment, check_write_symmetry, check_fence_heading_only):
         fn()
 
     if not violations:

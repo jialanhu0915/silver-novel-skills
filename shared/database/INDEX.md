@@ -20,10 +20,13 @@ novels/<slug>/chapters/     ← 正文 chNNN.txt
 ## 二、初始化（阶段一·规划末尾执行一次）
 
 ```
+mkdir -p novels/<slug>/chapters
 sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql
 ```
 
-`<skill>` = 本 Skill 根目录（`SKILL.md` 所在目录）。命令应无输出、退出码 0。
+`<skill>` = 本 Skill 根目录（`SKILL.md` 所在目录）。
+**必须先建目录**：sqlite3 不会创建父目录，目录不存在时会报 `unable to open database file` 并返回退出码 1。
+目录就绪后，建库命令应无输出、退出码 0。
 
 > `schema.sql` 第 6 节（INSERT 模板）已整段包在块注释内，不会被执行。需要写入时把对应模板拷出来，把 `?` 换成实际值。
 

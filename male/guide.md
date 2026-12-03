@@ -58,8 +58,9 @@
 
 1. Read `male/prompts/review_flow.md`，按其顺序调用评测 Agent
 2. **通用评测 Agent：** Read `shared/agents/review/INDEX.md` → 根据章节问题选择 1 个或多个（13 个跨题材维度）
-3. 收集反馈：记录到 `feedbacks` 表，`feedback_type` 包含 `antagonist_stupid`（反派无脑）等
-4. ⏸ 等待用户对评测结果的反馈（接受 / 决定重写）
+3. **男频专项评测（按需）：** Read `male/agents/review/INDEX.md` → 宇宙恐怖 / DND 题材叠加对应专项 Agent
+4. 收集反馈：记录到 `feedbacks` 表，`feedback_type` 包含 `antagonist_stupid`（反派无脑）等
+5. ⏸ 等待用户对评测结果的反馈（接受 / 决定重写）
 
 **进入条件：** 章节入库后 / 用户主动要求评测
 **退出条件：** 用户接受结果 / 决定重写章节

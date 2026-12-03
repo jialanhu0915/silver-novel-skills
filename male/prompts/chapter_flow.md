@@ -108,6 +108,7 @@
 ```
 # 场景：世家子弟vs寒门弟子
 
+```
 ❌ 低端写法（禁止）：
 "哈哈哈，看你那穷酸样，这种地方也是你该来的？"
 
@@ -185,7 +186,6 @@
    - [ ] 与前文衔接 ✅/❌
    - [ ] 设定一致 ✅/❌
    ```
-```
 
 ## 章节入库
 
@@ -196,7 +196,7 @@
 2. **提取关键事件**：识别本章发生的重大事件
 3. **识别涉及角色/势力/物品**：列出所有出现的实体
 4. **更新数据库**：
-   - 章节：`chapters`（含 `word_count` 字数、`summary` 一句话概要、`content` 正文）
+   - 章节：`chapters`（含 `word_count` 字数、`summary` 一句话概要、`content` 正文、`scene_type` 场景类型、`key_events` 关键事件、`characters_involved` / `factions_involved` / `items_involved` 涉及实体、`plot_progression` 情节推进）
    - 角色事件：`character_events`
    - 物品事件（如有）：`item_events`
    - 势力事件（如有）：`faction_events`

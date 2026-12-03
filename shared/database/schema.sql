@@ -217,6 +217,7 @@ CREATE TABLE IF NOT EXISTS chapters (
     relationship_stage TEXT,                -- 女频：感情阶段（相遇/暧昧/确认...）
     sweet_level INTEGER,                    -- 女频：甜蜜度 1-10
     conflict_level INTEGER,                 -- 女频：冲突度 1-10
+    scene_type TEXT,                        -- 场景类型（起承转合/层层递进/感情推进/日常缓冲…）
     version INTEGER DEFAULT 1,
     status TEXT DEFAULT 'draft',
     antagonist_quality TEXT,
@@ -460,6 +461,7 @@ CREATE INDEX IF NOT EXISTS idx_novel_frameworks_novel ON novel_frameworks(novel_
 
 -- chapters.antagonist_quality: intelligent/average/brainless
 -- chapters.status: draft/approved/revising（approved = 用户已审批通过）
+-- feedbacks.severity: Critical/Major/Minor（与评测分级同名）
 -- chapters.female_character_quality: independent/average/tool
 -- chapters.protagonist_depth_quality: deep/average/shallow
 -- chapters.goldfinger_usage_quality: proper/overused/abused
