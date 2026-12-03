@@ -427,7 +427,7 @@
 ### 与感情线设计的衔接
 
 ```
-感情线设计（romance_design.md）要求：
+感情线设计（`female/templates/romance_line.md`）要求：
 - 男主不是工具人
 - 感情发展有逻辑
 

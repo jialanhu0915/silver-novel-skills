@@ -240,7 +240,7 @@ def check_readme_sync() -> None:
         )
         actual = {p.name for p in md_files()} | {p.name for p in ROOT.rglob("*.sql")}
         # 仓库维护文档不进技能目录树
-        actual -= {"INDEX.md", "AGENTS.md", "CLAUDE.md", "README.md", "README_EN.md"}
+        actual -= {"INDEX.md", "AGENTS.md", "CLAUDE.md", "README.md", "README_EN.md", "CONTRIBUTING.md"}
         for name in sorted(tree_files - actual):
             add("P1", "readme-tree", readme, f"树里列出的 {name} 不存在")
         for name in sorted(actual - tree_files):
@@ -348,8 +348,21 @@ def check_agent_refs() -> None:
                 add("P0", "agent-ref", f"{rel(flow)}:{lineno}", f"点名的 {m.group(1)} 没有对应 md 文件（找 {to_snake(m.group(1))}.md）")
 
 
+def check_bare_md_refs() -> None:
+    """裸文件名引用（无目录的 x.md）也必须真存在于仓库某处。"""
+    existing = {p.name for p in ROOT.rglob("*.md") if not any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts)}
+    pattern = re.compile(r"(?<![\w/.-])([\w-]+\.md)")
+    for p in md_files():
+        if p.name in {"AGENTS.md", "CLAUDE.md"}:
+            continue
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            for name in pattern.findall(line):
+                if name not in existing:
+                    add("P0", "dead-bare-ref", f"{rel(p)}:{lineno}", f"引用了不存在的 {name}")
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs):
         fn()
 
     if not violations:
