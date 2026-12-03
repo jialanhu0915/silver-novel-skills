@@ -24,7 +24,7 @@ description: Use when user wants to create AI-assisted web novels, including mal
 **异常处理：**
 - 用户拒绝选择或提供无效输入 → 解释男女频分类对加载不同创作模板的必要性，请其尽量选择一个偏向
 - 用户提出的题材不属于网文范畴（如纯文学、纪实文学） → 告知本系统专精于商业网文创作，建议调整方向
-- 用户需求跨越男女频（如女强升级流、男主言情向） → 确认侧重点，根据主导元素选择主流程，同时辅以另一方的核心专项模板。例如：男主言情向加载男频主流程 + 女频 `romance_line.md`；女强升级流加载女频主流程 + 男频 `goldfinger_design.md`
+- 用户需求跨越男女频（如女强升级流、男主言情向） → 确认侧重点，根据主导元素选择主流程，同时辅以另一方的核心专项模板。例如：男主言情向加载男频主流程 + 女频 `female/templates/romance_line.md`；女强升级流加载女频主流程 + 男频 `male/templates/goldfinger_design.md`
 
 ---
 
