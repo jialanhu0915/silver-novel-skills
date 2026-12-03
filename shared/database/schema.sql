@@ -626,6 +626,12 @@ INSERT INTO relationship_events (
     event_desc, old_state, new_state
 ) VALUES (?, ?, ?, ?, ?, ?);
 
+-- 角色事件（每章入库，续写时按 chapter_id / event_order 回查）
+INSERT INTO character_events (
+    character_id, chapter_id, event_type, event_desc, event_order,
+    emotional_state, consequence
+) VALUES (?, ?, ?, ?, ?, ?, ?);
+
 
 -- -----------------------------------------------------------------------------
 -- 6.5 factions
@@ -636,12 +642,20 @@ VALUES (?, ?, ?, ?, ?, ?, ?);
 INSERT INTO factions (novel_id, name, faction_type, ideology, resources)
 VALUES (?, ?, ?, ?, ?);
 
+-- 势力事件（每章入库，如有）
+INSERT INTO faction_events (faction_id, chapter_id, event_type, event_desc, event_order)
+VALUES (?, ?, ?, ?, ?);
+
 
 -- -----------------------------------------------------------------------------
 -- 6.6 items（如需）
 -- -----------------------------------------------------------------------------
 INSERT INTO items (novel_id, name, item_type, description, abilities, rarity, current_holder, location)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+-- 物品事件（每章入库，如有；转手时记录 from_holder → to_holder）
+INSERT INTO item_events (item_id, chapter_id, event_type, event_desc, from_holder, to_holder, event_order)
+VALUES (?, ?, ?, ?, ?, ?, ?);
 
 
 -- -----------------------------------------------------------------------------

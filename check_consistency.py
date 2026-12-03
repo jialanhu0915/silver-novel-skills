@@ -469,8 +469,24 @@ def check_join_columns() -> None:
                     add("P1", "join-column", f"{rel(p)}:{lineno}", f"{cand} 不在 {'/'.join(names)} 任一表中")
 
 
+def check_write_templates() -> None:
+    """写入时机表里要求写入的表，schema 必须有对应的 INSERT 模板。"""
+    idx = ROOT / "shared/database/INDEX.md"
+    schema = (ROOT / "shared/database/schema.sql").read_text(encoding="utf-8")
+    if not idx.exists():
+        return
+    seg = idx.read_text(encoding="utf-8").split("## 三、写入时机")[-1]
+    required: set[str] = set()
+    for line in seg.splitlines():
+        if line.startswith("|"):
+            required |= set(re.findall(r"`(\w+)`", line))
+    for table in sorted(required):
+        if not re.search(rf"INSERT INTO {table}\b", schema):
+            add("P1", "write-template", "shared/database/INDEX.md", f"{table} 被要求写入，但 schema 无 INSERT 模板")
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates):
         fn()
 
     if not violations:
