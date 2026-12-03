@@ -240,7 +240,7 @@
 
 ## 模块五：角色关系网络
 
-**详细设计请参考**：`templates/character_relationship_network.md`
+**详细设计请参考**：`shared/templates/character_relationship_network.md`
 
 ### 关系类型分类
 

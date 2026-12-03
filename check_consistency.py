@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""silver-novel-skills 机械一致性校验器。
+
+设计原则：只报可证伪的问题（每条都有文件与行号），不做审美判断。
+退出码 0 = 零违规；1 = 有违规。逐项输出 P0/P1 标记。
+
+用法：  python check_consistency.py
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SKIP_DIRS = {".git", ".claude", "novels", "__pycache__"}
+
+# AGENTS.md / CLAUDE.md 里刻意使用的不存在路径（作为反例说明），不参与可达性校验
+DEAD_REF_ALLOW = {"worldbuilder.md", "database/schema.sql"}
+
+violations: list[tuple[str, str, str, str]] = []  # (级别, 检查项, 位置, 说明)
+
+
+def add(level: str, check: str, where: str, msg: str) -> None:
+    violations.append((level, check, where, msg))
+
+
+def md_files() -> list[Path]:
+    out = []
+    for p in ROOT.rglob("*.md"):
+        if any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts):
+            continue
+        out.append(p)
+    return sorted(out)
+
+
+def rel(p: Path) -> str:
+    return str(p.relative_to(ROOT)).replace("\\", "/")
+
+
+# ---------------------------------------------------------------- C1 前沿信息
+def check_frontmatter() -> None:
+    skill = ROOT / "SKILL.md"
+    if not skill.exists():
+        add("P0", "frontmatter", "SKILL.md", "文件不存在")
+        return
+    text = skill.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        add("P0", "frontmatter", "SKILL.md", "缺少 YAML frontmatter")
+        return
+    fm = m.group(1)
+    name = re.search(r"^name:\s*(.+)$", fm, re.M)
+    desc = re.search(r"^description:\s*(.+)$", fm, re.M)
+    if not name:
+        add("P0", "frontmatter", "SKILL.md", "缺少 name 字段")
+    elif name.group(1).strip() != ROOT.name:
+        add("P1", "frontmatter", "SKILL.md", f"name={name.group(1).strip()!r} 与目录名 {ROOT.name!r} 不一致")
+    if not desc:
+        add("P1", "frontmatter", "SKILL.md", "缺少 description 字段")
+    elif "use when" not in desc.group(1).lower() and "使用" not in desc.group(1):
+        add("P2", "frontmatter", "SKILL.md", "description 未以触发条件开头（建议 Use when / 使用场景）")
+
+
+# ---------------------------------------------------------------- C2 INDEX 同步
+def check_index() -> None:
+    dirs_with_index = {p.parent for p in ROOT.rglob("INDEX.md") if not any(d in SKIP_DIRS for d in p.relative_to(ROOT).parts)}
+    # 只要求「同一目录直接容纳 ≥2 个 md」的分类目录建 INDEX；
+    # 单入口目录（如 male/ 只有 guide.md）由 SKILL.md 直接路由，不需要 INDEX。
+    content_dirs = set()
+    for p in md_files():
+        if p.parent == ROOT:
+            continue  # 仓库根由 SKILL.md 做入口
+        if len([f for f in p.parent.glob("*.md") if f.name != "INDEX.md"]) >= 2:
+            content_dirs.add(p.parent)
+
+    # 2a. 有内容的目录必须有 INDEX.md
+    for d in sorted(content_dirs):
+        if d not in dirs_with_index:
+            add("P1", "index-missing", rel(d), "目录内有 ≥2 个 md 文件但没有 INDEX.md")
+
+    # 2b. INDEX 表项数 == 磁盘文件数（排除 INDEX.md 自身）
+    for d in sorted(dirs_with_index):
+        idx = d / "INDEX.md"
+        rows = len(re.findall(r"(?m)^\|\s*`[^`]+`", idx.read_text(encoding="utf-8")))
+        disk = [f for f in d.iterdir() if f.is_file() and f.name != "INDEX.md"]
+        if rows != len(disk):
+            add("P1", "index-count", rel(idx), f"表项 {rows} 条，磁盘 {len(disk)} 个文件：{sorted(f.name for f in disk)}")
+
+    # 2c. INDEX 表项里的文件必须存在
+    for d in sorted(dirs_with_index):
+        idx = d / "INDEX.md"
+        for lineno, line in enumerate(idx.read_text(encoding="utf-8").splitlines(), 1):
+            m = re.match(r"\|\s*`([^`]+)`", line)
+            if m and not (d / m.group(1)).exists():
+                add("P0", "index-dead", f"{rel(idx)}:{lineno}", f"列出的 {m.group(1)} 不存在")
+
+
+# ---------------------------------------------------------------- C3 路径可达性
+def check_refs() -> None:
+    # 只校验形如 a/b.md 的带目录引用；裸文件名只在 INDEX 中校验（见 2c）
+    pattern = re.compile(r"`([\w./-]+/[\w.-]+\.(?:md|sql))`")
+    for p in md_files():
+        if p.name in {"AGENTS.md", "CLAUDE.md"}:
+            continue  # 规范文档里刻意举的反例
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            for target in pattern.findall(line):
+                if target in DEAD_REF_ALLOW:
+                    continue
+                if any(tok in target for tok in ("<", ">", "*", "novels/")):
+                    continue
+                if not (ROOT / target).exists():
+                    add("P0", "dead-ref", f"{rel(p)}:{lineno}", f"引用不存在的 {target}")
+
+
+# ---------------------------------------------------------------- C4 代码围栏
+def check_fences() -> None:
+    for p in md_files():
+        lines = p.read_text(encoding="utf-8").splitlines()
+        depth = 0
+        opens: list[int] = []
+        for i, line in enumerate(lines, 1):
+            if line.startswith("```"):
+                if depth == 0:
+                    opens.append(i)
+                    depth = 1
+                else:
+                    depth = 0
+        if depth != 0:
+            add("P1", "fence", rel(p), f"围栏未闭合，起始于第 {opens[-1]} 行（共 {len(lines)} 行）")
+        for i, line in enumerate(lines, 1):
+            if line.strip() in {"markdown", "json", "sql", "text", "bash"}:
+                add("P1", "fence-bare", f"{rel(p)}:{i}", f"裸语言标记 {line.strip()!r}（缺少 ``` 前缀）")
+
+
+# ---------------------------------------------------------------- C5 真源唯一性
+def check_schema_ref() -> None:
+    bad = re.compile(r"(?<!shared/)\bdatabase/schema\.sql")
+    for p in md_files():
+        if p.name in {"AGENTS.md", "CLAUDE.md"}:
+            continue
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if bad.search(line):
+                add("P1", "schema-path", f"{rel(p)}:{lineno}", "schema 路径缺少 shared/ 前缀")
+
+
+# ---------------------------------------------------------------- C6 数量声明
+CN_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
+
+
+def cn2int(s: str) -> int | None:
+    if s.isdigit():
+        return int(s)
+    if s in CN_NUM:
+        return CN_NUM[s]
+    if s.startswith("十") and len(s) == 1:
+        return 10
+    m = re.match(r"^([一二三四五六七八九])?十([一二三四五六七八九])?$", s)
+    if m:
+        tens = CN_NUM[m.group(1)] if m.group(1) else 1
+        ones = CN_NUM[m.group(2)] if m.group(2) else 0
+        return tens * 10 + ones
+    return None
+
+
+def check_claims() -> None:
+    """INDEX 头部声明的数量（如「13 个」「4 个」）必须与表项数一致。"""
+    for p in ROOT.rglob("INDEX.md"):
+        if any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts):
+            continue
+        text = p.read_text(encoding="utf-8")
+        head = "\n".join(text.splitlines()[:6])
+        m = re.search(r"（\s*([0-9一二三四五六七八九十]+)\s*个", head)
+        if not m:
+            continue
+        claimed = cn2int(m.group(1))
+        actual = len(re.findall(r"(?m)^\|\s*`[^`]+`", text))
+        if claimed is not None and claimed != actual:
+            add("P1", "claim-count", rel(p), f"声明 {claimed} 个，表项 {actual} 条")
+
+
+# ---------------------------------------------------------------- C7 评测契约
+def check_review_contract() -> None:
+    for branch in ("male", "female"):
+        flow = ROOT / branch / "prompts" / "review_flow.md"
+        if not flow.exists():
+            add("P0", "review-flow", f"{branch}/prompts", "review_flow.md 不存在")
+            continue
+        text = flow.read_text(encoding="utf-8")
+        # 评测顺序中被调用的维度数
+        seg = text.split("## 评测顺序")[-1].split("## 评测通过")[0]
+        dims = len(re.findall(r"(?m)^###\s+[\d.]+\s", seg))
+        # 综合评分表行数
+        if "### 综合评分" not in text:
+            add("P0", "review-contract", rel(flow), "缺少「综合评分」表")
+            continue
+        table = text.split("### 综合评分")[1].split("\n\n")[0]
+        rows = len(re.findall(r"(?m)^\|\s*[^|-]+\|\s*X/10", table))
+        if dims != rows:
+            add("P1", "review-contract", rel(flow), f"评测顺序 {dims} 个维度，综合评分表 {rows} 行")
+        if "分数换算" not in text:
+            add("P0", "review-contract", rel(flow), "缺少「分数换算」表（4 种输出契约无法归一）")
+
+
+# ---------------------------------------------------------------- C8 题材可发现性
+def check_genre_lists() -> None:
+    """INDEX 里的每个题材，必须能在 SKILL.md 对应分支的题材清单里被用户选中。"""
+    skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    parts = {
+        "male": skill.split("### 男频创作流程")[-1].split("### 女频创作流程")[0],
+        "female": skill.split("### 女频创作流程")[-1],
+    }
+    for branch, seg in parts.items():
+        idx = ROOT / branch / "templates" / "genres" / "INDEX.md"
+        if not idx.exists():
+            add("P0", "genre-index", f"{branch}/templates/genres", "INDEX.md 不存在")
+            continue
+        names = re.findall(r"(?m)^\|\s*`[^`]+`\s*\|\s*([^|]+?)\s*\|", idx.read_text(encoding="utf-8"))
+        m = re.search(r"1\. 题材（([^）]+)）", seg)
+        if not m:
+            add("P1", "genre-list", f"SKILL.md[{branch}]", "未找到题材清单行")
+            continue
+        listed = [x.strip() for x in m.group(1).split("/") if x.strip() not in {"等"}]
+        for name in names:
+            name = name.strip()
+            if not any(it.startswith(name[:2]) or name.startswith(it[:2]) for it in listed):
+                add("P1", "genre-list", f"SKILL.md[{branch}]", f"题材「{name}」在磁盘 INDEX 中但不在用户可选清单里")
+
+
+def check_readme_sync() -> None:
+    """README 的目录树必须覆盖实际文件，反之树里列的文件必须存在。"""
+    for readme in ("README.md", "README_EN.md"):
+        path = ROOT / readme
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        tree_files = set(re.findall(r"[─└├]──\s*([\w.-]+\.(?:md|sql))", text)) | set(
+            re.findall(r"^\s*[─└├]──\s*([\w.-]+\.(?:md|sql))", text, re.M)
+        )
+        actual = {p.name for p in md_files()} | {p.name for p in ROOT.rglob("*.sql")}
+        # 仓库维护文档不进技能目录树
+        actual -= {"INDEX.md", "AGENTS.md", "CLAUDE.md", "README.md", "README_EN.md"}
+        for name in sorted(tree_files - actual):
+            add("P1", "readme-tree", readme, f"树里列出的 {name} 不存在")
+        for name in sorted(actual - tree_files):
+            if name in {"INDEX.md", "check_consistency.py"}:
+                continue
+            add("P1", "readme-tree", readme, f"磁盘有 {name} 但树里未列出")
+
+        # 评测 Agent 表行数必须等于磁盘上的 Agent 数（README 是最易漂移的清单）
+        table_rows = len(re.findall(r"(?m)^\|\s*[A-Z][A-Za-z]+(?:Checker|Judge|Agent|Critic|Hunter|Auditor|Evaluator)\s*\|", text))
+        agents = len(
+            [f for d in ("shared/agents/review", "male/agents/review", "female/agents/review")
+             for f in (ROOT / d).glob("*.md") if f.name != "INDEX.md"]
+        )
+        if table_rows and table_rows != agents:
+            add("P1", "readme-agents", readme, f"评测 Agent 表 {table_rows} 行，磁盘 {agents} 个")
+
+
+def main() -> int:
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync):
+        fn()
+
+    if not violations:
+        print("VIOLATIONS: 0")
+        return 0
+
+    order = {"P0": 0, "P1": 1, "P2": 2}
+    violations.sort(key=lambda v: (order[v[0]], v[1], v[2]))
+    for level, check, where, msg in violations:
+        print(f"[{level}] {check:<16} {where:<45} {msg}")
+    counts = {lv: sum(1 for v in violations if v[0] == lv) for lv in ("P0", "P1", "P2")}
+    print(f"\nVIOLATIONS: {len(violations)}  (P0={counts['P0']} P1={counts['P1']} P2={counts['P2']})")
+    return 1 if counts["P0"] or counts["P1"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

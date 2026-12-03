@@ -34,6 +34,7 @@ AI 小说写作系统，支持男频/女频全类型创作，提供完整的小�
 | ConflictChecker | 冲突质量 |
 | DescriptionQualityAgent | 描写质量 |
 | CharacterJudge | 人物塑造 |
+| FemaleCharacterJudge | 女性角色塑造 |
 | PaceCritic | 节奏把控 |
 | ForeshadowHunter | 伏笔呼应 |
 | InfoAuditor | 信息交代 |
@@ -57,6 +58,7 @@ AI 小说写作系统，支持男频/女频全类型创作，提供完整的小�
 | Agent | 评测维度 |
 |-------|----------|
 | CosmicHorrorEvaluator | 宇宙恐怖专项（理智机制 / 不可名状 / 爽点与哲学平衡） |
+| DNDEvaluator | DND 奇幻专项（桌游术语红线 / 职业认同 / 九宫格阵营 / 资源管理 / 小队羁绊） |
 
 ### 核心设计理念
 
@@ -125,6 +127,9 @@ silver-novel-skills
 │
 ├── male/                           # 男频系统
 │   ├── guide.md                    # 男频创作入口
+│   ├── agents/review/              # 男频专项评测Agents
+│   │   ├── cosmic_horror_evaluator.md  # 宇宙恐怖专项评测
+│   │   └── dnd_evaluator.md            # DND 奇幻专项评测
 │   ├── templates/                 # 男频专项模板
 │   │   ├── protagonist_design.md          # 男频主角设计模板
 │   │   ├── antagonist_design.md          # 反派角色设计模板

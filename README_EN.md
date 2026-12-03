@@ -58,6 +58,7 @@ AI-powered novel writing system with full support for male-oriented and female-o
 | Agent | Evaluation Dimension |
 |-------|----------------------|
 | CosmicHorrorEvaluator | Cosmic horror specialization (sanity mechanism / unspeakable entities / thrill vs philosophy balance) |
+| DNDEvaluator | DND fantasy specialization (tabletop terminology red lines / class identity / alignment / resource management / party bonds) |
 
 ### Core Design Principles
 
@@ -126,6 +127,9 @@ silver-novel-skills
 │
 ├── male/                           # Male-oriented system
 │   ├── guide.md                    # Male-oriented entry
+│   ├── agents/review/              # Male-specific evaluators
+│   │   ├── cosmic_horror_evaluator.md  # Cosmic horror specialization
+│   │   └── dnd_evaluator.md            # DND fantasy specialization
 │   ├── templates/                  # Male-specific templates
 │   │   ├── protagonist_design.md
 │   │   ├── antagonist_design.md
@@ -148,6 +152,9 @@ silver-novel-skills
 │   │       ├── cosmic_horror.md
 │   │       └── dnd.md
 │   └── prompts/                    # Writing flow prompts
+│       ├── planning_flow.md
+│       ├── chapter_flow.md
+│       └── review_flow.md
 │
 ├── female/                         # Female-oriented system
 │   ├── guide.md                    # Female-oriented entry
@@ -172,6 +179,9 @@ silver-novel-skills
 │   │       ├── quick_pass.md
 │   │       └── mystery_romance.md
 │   └── prompts/
+│       ├── planning_flow.md
+│       ├── review_flow.md
+│       └── female_chapter_flow.md
 │
 └── shared/                         # Shared resources
     ├── agents/
