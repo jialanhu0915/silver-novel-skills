@@ -490,9 +490,10 @@ CREATE INDEX IF NOT EXISTS idx_novel_frameworks_novel ON novel_frameworks(novel_
 -- =============================================================================
 -- 5. self_reflections.reflection_type 完整列表
 -- =============================================================================
--- 17 个评测 Agent 各自对应一个 reflection_type（注意用下划线命名）：
+-- 13 个通用 + 4 个女频专项，共 17 个评测 Agent 各自对应一个 reflection_type（注意用下划线命名）；
+-- 男频专项 2 个（宇宙恐怖 / DND）不设 reflection_type，发现的问题记入 `feedbacks`：
 
--- 通用评测（11 个）
+-- 通用评测（13 个）
 --   'logic'                  逻辑一致性
 --   'conflict'               冲突质量
 --   'description_quality'    描写质量
@@ -648,7 +649,7 @@ VALUES (?, ?, ?, ?, ?);
 -- -----------------------------------------------------------------------------
 -- 6.9 self_reflections（17 个评测 Agent 各自的 INSERT 模板）
 -- -----------------------------------------------------------------------------
--- 通用评测（11 个）
+-- 通用评测（13 个）
 INSERT INTO self_reflections (chapter_id, reflection_type, score, issues_found, self_improvement)
 VALUES (?, 'logic', ?, ?, ?);
 

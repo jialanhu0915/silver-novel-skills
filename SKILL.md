@@ -122,7 +122,9 @@ description: Use when user wants to create AI-assisted web novels, including mal
 向用户一次性提出最多3个问题，收集以下偏好（用户输入中已明确的项可跳过）：
 1. 题材（现代言情/古代言情/耽美/百合/女尊/快穿/悬疑恋爱/女频仙侠等）
 2. 感情线风格（甜宠主/虐恋主/推拉型等）
-3. 角色模式（双主角关系风格：平等型/互补型/主从型）
+3. 角色模式（单主角/双男主BL/双女主GL/群像）
+
+> 关系风格（平等型/互补型/主从型）不在此轮问，由 `female/prompts/planning_flow.md` 第二轮补充确认。
 
 ⏸ **等待用户回复后继续**
 

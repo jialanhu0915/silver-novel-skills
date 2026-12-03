@@ -258,8 +258,69 @@ def check_readme_sync() -> None:
             add("P1", "readme-agents", readme, f"评测 Agent 表 {table_rows} 行，磁盘 {agents} 个")
 
 
+def check_table_columns() -> None:
+    """md 里写的 `table.column` 必须真存在于 schema.sql。"""
+    schema = (ROOT / "shared/database/schema.sql").read_text(encoding="utf-8")
+    tables: dict[str, set[str]] = {}
+    for m in re.finditer(r"CREATE TABLE IF NOT EXISTS (\w+)\s*\((.*?)\n\);", schema, re.S):
+        name, body = m.group(1), m.group(2)
+        cols = set()
+        for line in body.splitlines():
+            cm = re.match(r"\s*([a-z_][a-z0-9_]*)\s+[A-Z]", line)
+            if cm:
+                cols.add(cm.group(1))
+        tables[name] = cols
+    if not tables:
+        add("P0", "schema-parse", "shared/database/schema.sql", "未能解析出任何 CREATE TABLE")
+        return
+
+    for p in md_files():
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            for table, col in re.findall(r"`(\w+)\.(\w+)`", line):
+                if table not in tables:
+                    continue
+                if col not in tables[table]:
+                    add("P1", "schema-column", f"{rel(p)}:{lineno}", f"{table}.{col} 在 schema 中不存在")
+
+
+def check_reflection_types() -> None:
+    """self_reflections.reflection_type 的枚举必须与磁盘上的评测 Agent 数对得上。"""
+    schema = (ROOT / "shared/database/schema.sql").read_text(encoding="utf-8")
+    seg = schema.split("reflection_type 完整列表")[-1].split("6. INSERT")[0]
+    types = re.findall(r"(?m)^--\s+'([a-z_]+)'", seg)
+    generic = len(types) - 4  # 尾部 4 个为女频专项
+    agents_generic = len([f for f in (ROOT / "shared/agents/review").glob("*.md") if f.name != "INDEX.md"])
+    agents_female = len([f for f in (ROOT / "female/agents/review").glob("*.md") if f.name != "INDEX.md"])
+    agents_male = len([f for f in (ROOT / "male/agents/review").glob("*.md") if f.name != "INDEX.md"])
+    if generic != agents_generic:
+        add("P1", "reflection-type", "shared/database/schema.sql", f"通用 reflection_type {generic} 个，通用评测 Agent {agents_generic} 个")
+    if len(types) - generic != agents_female:
+        add("P1", "reflection-type", "shared/database/schema.sql", f"女频 reflection_type {len(types) - generic} 个，女频评测 Agent {agents_female} 个")
+    if agents_male and not re.search(r"男频专项", seg):
+        add("P1", "reflection-type", "shared/database/schema.sql", f"磁盘有 {agents_male} 个男频专项 Agent，枚举未说明其 reflection_type 去向")
+
+    # 「（N 个）」标签必须与其后紧跟的枚举条目数一致
+    lines = schema.splitlines()
+    for i, line in enumerate(lines):
+        m = re.search(r"（\s*(\d+)\s*个）", line)
+        if not m or not line.lstrip().startswith("--"):
+            continue
+        claimed = int(m.group(1))
+        actual = 0
+        for nxt in lines[i + 1:]:
+            if re.match(r"^--\s+'[a-z_]+", nxt):
+                actual += 1
+            elif nxt.strip() == "" or nxt.lstrip().startswith("--"):
+                if actual:
+                    break
+            else:
+                break
+        if actual and actual != claimed:
+            add("P1", "schema-label", f"shared/database/schema.sql:{i + 1}", f"声明 {claimed} 个，实际枚举 {actual} 条")
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types):
         fn()
 
     if not violations:

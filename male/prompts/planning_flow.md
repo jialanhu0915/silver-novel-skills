@@ -290,3 +290,15 @@ B. AI自主设定 - 由AI根据类型模板程序化生成全部细节
 | 转折突发型 | 意外改变走向 |
 | 打脸型 | 嘲讽→打脸高潮 |
 ```
+
+---
+
+## 规划完成后（进入创作前）
+
+1. 建立数据库（一小说一库）：sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql
+2. 写入框架：
+ovels（书名/题材/风格/篇幅）、rameworks（世界观 / 主线情节 / 关键节点 / 金手指）、characters + character_relationships、actions、items
+3. 校验：sqlite3 novels/<slug>/novel.db ".tables" 应输出 23 张表
+4. 字段定义见 shared/database/schema.sql，建库与写入规格见 shared/database/INDEX.md
+
+> 未建库不要进入阶段二——阶段二每章创作前要先查询这些表。
