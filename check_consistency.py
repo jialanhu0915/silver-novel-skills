@@ -15,6 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SKIP_DIRS = {".git", ".claude", "novels", "__pycache__"}
+# 历史台账：必须能引用缺陷原文，不参与「已统一写法 / 引用可达」类校验
+HISTORY_DIRS = {"notes"}
 
 # AGENTS.md / CLAUDE.md 里刻意使用的不存在路径（作为反例说明），不参与可达性校验
 DEAD_REF_ALLOW = {"worldbuilder.md", "database/schema.sql"}
@@ -33,6 +35,10 @@ def md_files() -> list[Path]:
             continue
         out.append(p)
     return sorted(out)
+
+
+def is_history(p: Path) -> bool:
+    return any(part in HISTORY_DIRS for part in p.relative_to(ROOT).parts)
 
 
 def rel(p: Path) -> str:
@@ -102,8 +108,8 @@ def check_refs() -> None:
     # 只校验形如 a/b.md 的带目录引用；裸文件名只在 INDEX 中校验（见 2c）
     pattern = re.compile(r"`([\w./-]+/[\w.-]+\.(?:md|sql))`")
     for p in md_files():
-        if p.name in {"AGENTS.md", "CLAUDE.md"}:
-            continue  # 规范文档里刻意举的反例
+        if p.name in {"AGENTS.md", "CLAUDE.md"} or is_history(p):
+            continue  # 规范文档与台账里刻意举的反例
         for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             for target in pattern.findall(line):
                 if target in DEAD_REF_ALLOW:
@@ -138,7 +144,7 @@ def check_fences() -> None:
 def check_schema_ref() -> None:
     bad = re.compile(r"(?<!shared/)\bdatabase/schema\.sql")
     for p in md_files():
-        if p.name in {"AGENTS.md", "CLAUDE.md"}:
+        if p.name in {"AGENTS.md", "CLAUDE.md"} or is_history(p):
             continue
         for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             if bad.search(line):
@@ -238,7 +244,7 @@ def check_readme_sync() -> None:
         tree_files = set(re.findall(r"[─└├]──\s*([\w.-]+\.(?:md|sql))", text)) | set(
             re.findall(r"^\s*[─└├]──\s*([\w.-]+\.(?:md|sql))", text, re.M)
         )
-        actual = {p.name for p in md_files()} | {p.name for p in ROOT.rglob("*.sql")}
+        actual = {p.name for p in md_files() if not is_history(p)} | {p.name for p in ROOT.rglob("*.sql")}
         # 仓库维护文档不进技能目录树
         actual -= {"INDEX.md", "AGENTS.md", "CLAUDE.md", "README.md", "README_EN.md", "CONTRIBUTING.md"}
         for name in sorted(tree_files - actual):
@@ -353,7 +359,7 @@ def check_bare_md_refs() -> None:
     existing = {p.name for p in ROOT.rglob("*.md") if not any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts)}
     pattern = re.compile(r"(?<![\w/.-])([\w-]+\.md)")
     for p in md_files():
-        if p.name in {"AGENTS.md", "CLAUDE.md"}:
+        if p.name in {"AGENTS.md", "CLAUDE.md"} or is_history(p):
             continue
         for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             for name in pattern.findall(line):
@@ -525,6 +531,8 @@ LEGACY_TOKENS = [
 def check_legacy_tokens() -> None:
     """已统一的写法不得以旧形式重现（防「改一处漏三处」）。"""
     for p in md_files() + [ROOT / "shared/database/schema.sql"]:
+        if is_history(p):
+            continue
         for lineno, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
             for pattern, should_be in LEGACY_TOKENS:
                 if "已废弃" in line or "暂不使用" in line:
