@@ -75,8 +75,8 @@ CREATE TABLE IF NOT EXISTS characters (
     has_own_goal INTEGER DEFAULT 0,
     has_own_conflict INTEGER DEFAULT 0,     -- 配角是否有自己的困境
     has_growth_arc INTEGER DEFAULT 0,
-    relationship_with_mc TEXT,
-    relationship_with_protagonist TEXT,     -- 配角与主角的关系
+    relationship_with_mc TEXT,                -- equals/mc_dominant/subordinate（写入只用这一列）
+    relationship_with_protagonist TEXT,     -- 【已废弃】旧列，勿写入，取值域与上一列不兼容
     status TEXT DEFAULT 'alive',
     current_location TEXT,                  -- 当前所在地（续写时维持空间连续性）
     first_chapter INTEGER,
@@ -289,7 +289,7 @@ CREATE TABLE IF NOT EXISTS romance_lines (
 CREATE TABLE IF NOT EXISTS system_tasks (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     novel_id INTEGER NOT NULL,
-    world_id INTEGER,
+    world_id INTEGER,                       -- 快穿世界分组 id（进程内自增，无对应表，同 id 即同世界）
     task_name VARCHAR(200) NOT NULL,
     task_type VARCHAR(50),
     task_description TEXT,
@@ -395,6 +395,7 @@ CREATE TABLE IF NOT EXISTS novel_genres (
 
 -- 女频金手指设计表（区别于 frameworks）
 CREATE TABLE IF NOT EXISTS novel_frameworks (
+    -- 【暂不使用】女频金手指统一写入 frameworks.gold_finger_*；本表保留未删，md 文件无引用
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     novel_id INTEGER NOT NULL,
     gold_finger_type TEXT,
@@ -450,7 +451,7 @@ CREATE INDEX IF NOT EXISTS idx_novel_frameworks_novel ON novel_frameworks(novel_
 -- characters.has_growth_arc: 1/0
 -- characters.has_own_judgment: 1/0
 -- characters.relationship_with_mc: equals/mc_dominant/subordinate
--- characters.relationship_with_protagonist: equals/mc_dependent/opposite/complex
+-- characters.relationship_with_protagonist: 【已废弃】不写入，统一用 relationship_with_mc
 -- characters.support_type: ally/rival/complex/functional
 -- characters.manipulation_style: 直接/间接/借刀/规则
 -- characters.is_killer: 1/0 (悬疑题材)
@@ -538,6 +539,14 @@ VALUES (?, ?, ?, ?, ?, ?, ?);
 
 -- -----------------------------------------------------------------------------
 -- 6.2 frameworks（框架级设计：世界观/力量/势力/情节/金手指/关系网络等）
+-- type 取值域（写入与查询都必须用下列字面值，不得自创）：
+--   world_structure      世界观结构
+--   power_system         力量体系
+--   plot_node            情节节点（主线/关键节点）
+--   goldfinger           金手指
+--   relationship_network 角色关系网络
+--   foreshadow           伏笔（配 status='pending' / 'recovered'）
+--   climax_scene         打脸/高潮场景（category 区分 face_slapping / face_slapping_female）
 -- -----------------------------------------------------------------------------
 INSERT INTO frameworks (novel_id, type, category, name, content)
 VALUES (?, ?, ?, ?, ?);
@@ -564,6 +573,9 @@ VALUES (?, 'world_structure', 'structure', ?, ?);
 INSERT INTO frameworks (novel_id, type, category, name, content)
 VALUES (?, 'power_system', 'level', ?, ?);
 
+INSERT INTO frameworks (novel_id, type, category, name, content)
+VALUES (?, 'plot_node', 'main', ?, ?);
+
 
 -- -----------------------------------------------------------------------------
 -- 6.3 characters（角色：主角/女主/反派/配角/通用）
@@ -587,7 +599,7 @@ VALUES (?, ?, 'antagonist', ?, ?, ?, ?);
 
 -- 配角
 INSERT INTO characters (novel_id, name, role_type, support_type,
-                        has_own_goal, has_own_conflict, relationship_with_protagonist)
+                        has_own_goal, has_own_conflict, relationship_with_mc)
 VALUES (?, ?, 'supporting', ?, ?, ?, ?);
 
 -- 通用角色（女频 female_lead 类型）
@@ -642,9 +654,9 @@ INSERT INTO chapters (novel_id, chapter_number, title, summary, content,
 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 -- 女频（含 protagonist_type/relationship_stage/sweet_level/conflict_level）
-INSERT INTO chapters (novel_id, title, chapter_number, word_count, content,
+INSERT INTO chapters (novel_id, title, chapter_number, word_count, summary, content,
                       protagonist_type, relationship_stage, sweet_level, conflict_level)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 
 -- -----------------------------------------------------------------------------

@@ -9,8 +9,8 @@
 - `characters`：核心角色设定（`role_type IN ('protagonist', 'antagonist')`）
 - `factions`：势力状态
 - `items`（JOIN `characters`）：物品状态及持有人
-- `frameworks`：世界观框架（`type LIKE '%world%'`）
-- `frameworks`：已确定的情节节点（`type LIKE '%plot%'`）
+- `frameworks`：世界观框架（`type='world_structure'`）
+- `frameworks`：已确定的情节节点（`type='plot_node'`）
 
 ### 【续写模式 - 必须执行】
 

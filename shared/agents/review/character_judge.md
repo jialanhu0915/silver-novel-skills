@@ -107,7 +107,8 @@
 
 字段定义见 `shared/database/schema.sql`：
 
-- 角色完整设定：`characters` LEFT JOIN `frameworks`（按 `character_id`）
+- 角色完整设定：`characters`（含 `relationship_with_mc`、`has_own_goal`、`personality_flaw` 等）
+- 关系网络：`character_relationships`（按 `character_id_1` / `character_id_2`）
 - 反派类型：`characters`（`role_type = 'antagonist'`）
 - 角色事件（按时间线）：`character_events` JOIN `chapters`（按 `chapter_number, event_order`）
 

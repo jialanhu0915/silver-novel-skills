@@ -420,8 +420,57 @@ def check_scene_menus() -> None:
                     add("P1", "genre-menu", rel(flow), f"类型菜单里没有题材「{name}」（genres/INDEX.md 有）")
 
 
+def check_framework_types() -> None:
+    """frameworks.type 的查询字面值必须在 schema 6.2 的取值域内。"""
+    schema = (ROOT / "shared/database/schema.sql").read_text(encoding="utf-8")
+    seg = schema.split("6.2 frameworks")[-1].split("6.3 characters")[0]
+    domain = set(re.findall(r"VALUES \(\?, '([a-z_]+)'", seg))
+    if not domain:
+        add("P0", "framework-type", "shared/database/schema.sql", "未能从 6.2 节解析出 type 取值域")
+        return
+    for p in md_files():
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if "frameworks" not in line:
+                continue
+            for lit in re.findall(r"type\s*=\s*'([a-z_]+)'", line):
+                if lit not in domain:
+                    add("P1", "framework-type", f"{rel(p)}:{lineno}", f"type='{lit}' 不在 6.2 取值域 {sorted(domain)}")
+            for like in re.findall(r"type\s+LIKE\s+'%(\w+)%'", line, re.I):
+                if not any(like in d for d in domain):
+                    add("P1", "framework-type", f"{rel(p)}:{lineno}", f"type LIKE '%{like}%' 匹配不到任何取值")
+
+
+def check_join_columns() -> None:
+    """JOIN 语句里提到的列必须在被 JOIN 的某张表里。"""
+    schema = (ROOT / "shared/database/schema.sql").read_text(encoding="utf-8")
+    tables: dict[str, set[str]] = {}
+    for m in re.finditer(r"CREATE TABLE IF NOT EXISTS (\w+)\s*\((.*?)\n\);", schema, re.S):
+        cols = set()
+        for line in m.group(2).splitlines():
+            cm = re.match(r"\s*([a-z_][a-z0-9_]*)\s+[A-Z]", line)
+            if cm:
+                cols.add(cm.group(1))
+        tables[m.group(1)] = cols
+
+    for p in md_files():
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if "JOIN" not in line.upper():
+                continue
+            names = [n for n in re.findall(r"`(\w+)`", line) if n in tables]
+            if len(names) < 2:
+                continue
+            union: set[str] = set()
+            for n in names:
+                union |= tables[n]
+            for cand in re.findall(r"`([a-z_][a-z0-9_]*)`", line):
+                if cand in tables:
+                    continue
+                if cand not in union:
+                    add("P1", "join-column", f"{rel(p)}:{lineno}", f"{cand} 不在 {'/'.join(names)} 任一表中")
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns):
         fn()
 
     if not violations:

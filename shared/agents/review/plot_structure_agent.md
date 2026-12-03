@@ -143,7 +143,7 @@
 > 字段定义见 `shared/database/schema.sql`
 - `chapters`：最近10章概要（按 `chapter_number DESC LIMIT 10`）
 - `characters`：当前状态（`name, status, updated_at`）
-- `frameworks`：待回收伏笔（`category='foreshadow' AND status='pending'`）
+- `frameworks`：待回收伏笔（`type='foreshadow' AND status='pending'`）
 - `romance_lines`：感情线状态（女频）
 
 ## 输出格式

@@ -424,6 +424,7 @@ B. AI自主设定 - 由AI根据类型模板程序化生成全部细节
 1. 建立数据库（一小说一库）：`sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql`
 2. 写入框架：`novels`（书名/题材/风格/篇幅）、`frameworks`（世界观 / 感情线 / 关键节点 / 金手指 / 伏笔）、`characters` + `character_relationships`、`factions`、`items`、`romance_lines`
 3. 校验：`sqlite3 novels/<slug>/novel.db ".tables"` 应输出 23 张表
-4. 字段定义见 `shared/database/schema.sql`，建库与写入规格见 `shared/database/INDEX.md`
+4. `frameworks.type` 只能用以下字面值：`world_structure` / `power_system` / `plot_node` / `goldfinger` / `relationship_network` / `foreshadow` / `climax_scene`（模板见 `schema.sql` 6.2）
+5. 字段定义见 `shared/database/schema.sql`，建库与写入规格见 `shared/database/INDEX.md`
 
 > 未建库不要进入阶段二——阶段二每章创作前要先查询这些表。
