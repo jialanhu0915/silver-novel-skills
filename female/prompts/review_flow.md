@@ -257,7 +257,8 @@
 根据评测反馈，修改章节内容，修改后再次评测，直到通过。
 
 ### 如果通过审核
-将评测结果记录到数据库：各维度问题写 `feedbacks`（feedback_type / severity / content），各 Agent 评分与自评写 `self_reflections`，字段见 `shared/database/schema.sql`
+将评测结果记录到数据库：各维度问题写 `feedbacks`（feedback_type / severity / content），各 Agent 评分与自评写 `self_reflections`，字段见 `shared/database/schema.sql`；并把本章 6 项质量评级回写 `chapters`（`antagonist_quality` / `female_character_quality` / `protagonist_depth_quality` / `goldfinger_usage_quality` / `climax_quality` / `supporting_quality`，枚举见 schema 第 4 节）
+emale_character_quality / protagonist_depth_quality / goldfinger_usage_quality / climax_quality / supporting_quality，枚举见 schema 第 4 节）
 
 ## 人类审批
 

@@ -16,6 +16,8 @@
 - `characters`：核心角色设定（`role_type IN ('protagonist', 'female_lead', 'antagonist')`）
 - `frameworks`：世界观框架（`type='world_structure'`）
 - `frameworks`：已确定的情节节点（`type='plot_node'`）
+- `factions`：势力状态
+- `items`（JOIN `characters`）：物品状态及持有人
 
 ### 【续写模式 - 必须执行】
 
@@ -26,6 +28,8 @@
 - `frameworks`：待回收伏笔（`type='foreshadow' AND status='pending'`）
 - `romance_lines`：感情线状态
 - `character_events` + `characters`：角色最近20条历史事件
+- `factions`：势力状态
+- `items`（JOIN `characters`）：物品状态及持有人
 
 ### 【数据库状态确认】
 
@@ -257,7 +261,15 @@ Chapter X: 关键事件
 
 ---
 
-## 七、章节记录字段
+## 七、章节入库与记录字段
+
+每章完成后必须写入。不回写主表的话，下一章读到的是阶段一的初始值。
+
+1. 章节：`chapters`（含 `summary` 一句话概要、`content` 正文）
+2. 事件：`character_events`、`faction_events`（如有）、`item_events`（如有）、`relationship_events`（关系有变化时）
+3. 感情线：`romance_lines` 的 `current_stage` / `tension_level`（本章推进了阶段才更新）
+4. 回写主表：`characters`（`status` / `current_location` / `abilities`）、`factions`（状态与地盘）、`items`（`current_holder` / `location`）
+5. 正文落盘：`novels/<slug>/chapters/chNNN.txt`
 
 > 字段定义见 `shared/database/schema.sql`（表名：`chapters`）
 

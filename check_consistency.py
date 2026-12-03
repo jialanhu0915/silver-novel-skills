@@ -476,10 +476,11 @@ def check_write_templates() -> None:
     if not idx.exists():
         return
     seg = idx.read_text(encoding="utf-8").split("## 三、写入时机")[-1]
+    tables = set(re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)", schema))
     required: set[str] = set()
     for line in seg.splitlines():
         if line.startswith("|"):
-            required |= set(re.findall(r"`(\w+)`", line))
+            required |= {n for n in re.findall(r"`(\w+)`", line) if n in tables}
     for table in sorted(required):
         if not re.search(rf"INSERT INTO {table}\b", schema):
             add("P1", "write-template", "shared/database/INDEX.md", f"{table} 被要求写入，但 schema 无 INSERT 模板")

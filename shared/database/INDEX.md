@@ -15,7 +15,6 @@
 ```
 novels/<slug>/novel.db      ← 数据库
 novels/<slug>/chapters/     ← 正文 chNNN.txt
-novels/<slug>/outline.md    ← 框架速查
 ```
 
 ## 二、初始化（阶段一·规划末尾执行一次）
@@ -41,7 +40,7 @@ sqlite3 novels/<slug>/novel.db ".tables"
 | 阶段 | 写入表 |
 |------|--------|
 | 阶段一末尾 | `novels`、`frameworks`（含 `status='pending'` 的伏笔）、`characters`、`character_relationships`、`factions`、`items` |
-| 阶段二每章完成 | `chapters`（含正文）、`character_events`、`faction_events`、`item_events`、`relationship_events`、`frameworks`（新埋伏笔 / 回收后改 `status='recovered'`）；女频加 `romance_lines`，快穿加 `system_tasks` |
+| 阶段二每章完成 | `chapters`（含正文与 `summary`）、`character_events`、`faction_events`、`item_events`、`relationship_events`、`frameworks`（新埋伏笔 / 回收后改 `status='recovered'`）；**并回写主表** `characters`（status / current_location）、`factions`（势力状态）、`items`（current_holder）；女频加 `romance_lines`（更新 `current_stage`），快穿加 `system_tasks` |
 | 阶段三评测后 | `feedbacks`、`self_reflections` |
 
 `materials` / `user_preference` / `genre*` / `novel_frameworks` 四组无对应流程时不得写入（`novel_frameworks` 已标为暂不使用，女频金手指写 `frameworks.gold_finger_*`）。
