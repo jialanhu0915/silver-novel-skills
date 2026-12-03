@@ -506,8 +506,45 @@ def check_schema_executes() -> None:
         add("P1", "schema-exec", "shared/database/schema.sql", f"建出 {len(rows)} 张表，文档声称 23 张")
 
 
+# 已统一过的术语 / 写法。这些是历史遗留变体，出现即说明有文件没改到。
+# 每条： (禁用模式, 应为)
+LEGACY_TOKENS = [
+    (r"category\s*=\s*'foreshadow'", "type='foreshadow'"),
+    (r"type\s+LIKE\s+'%(plot|world)%'", "type='plot_node' / 'world_structure'"),
+    (r"romance_design\.md", "female/templates/romance_line.md"),
+    (r"relationship_with_protagonist", "relationship_with_mc（旧列已废弃）"),
+    (r"甜为主/虐为主", "甜宠主/虐恋主"),
+    (r"少量允许", "有限型"),
+    (r"并肩作战：", "并肩作战型："),
+    (r"十五维", "13 通用 + 专项"),
+    (r"通用评测（11 个）", "通用评测（13 个）"),
+    (r"female_character_quality / protagonist_depth_quality", "该行已并入前一行，不应单独存在"),
+]
+
+
+def check_legacy_tokens() -> None:
+    """已统一的写法不得以旧形式重现（防「改一处漏三处」）。"""
+    for p in md_files() + [ROOT / "shared/database/schema.sql"]:
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+            for pattern, should_be in LEGACY_TOKENS:
+                if "已废弃" in line or "暂不使用" in line:
+                    continue  # 废弃列/表的定义与说明行，允许出现旧名
+                if re.search(pattern, line):
+                    add("P1", "legacy-token", f"{rel(p)}:{lineno}", f"旧写法 {pattern!r}，应为 {should_be}")
+
+
+def check_orphan_fragment() -> None:
+    """上一行末尾被切出来的残片（常见于按控制字符断行后的错误修复）。"""
+    for p in md_files():
+        lines = p.read_text(encoding="utf-8").split("\n")
+        for i in range(1, len(lines)):
+            prev, cur = lines[i - 1].strip(), lines[i].strip()
+            if len(cur) >= 20 and prev and cur in prev:
+                add("P1", "orphan-fragment", f"{rel(p)}:{i + 1}", f"本行是上一行的尾巴：{cur[:40]!r}")
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment):
         fn()
 
     if not violations:
