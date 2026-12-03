@@ -318,6 +318,14 @@ def check_reflection_types() -> None:
         if actual and actual != claimed:
             add("P1", "schema-label", f"shared/database/schema.sql:{i + 1}", f"声明 {claimed} 个，实际枚举 {actual} 条")
 
+    # feedback_type 与 reflection_type 必须是同一套键（同一批评测维度）
+    fb = re.search(r"feedbacks\.feedback_type:(.*?)(?:\n\n)", schema, re.S)
+    if fb and types:
+        fb_keys = set(re.findall(r"[a-z][a-z_]+", fb.group(1))) - {"feedbacks", "feedback_type", "antagonist_stupid", "female_tool"}
+        missing = set(types) - fb_keys
+        if missing:
+            add("P1", "feedback-type", "shared/database/schema.sql", f"feedback_type 缺维度键：{sorted(missing)}")
+
 
 def main() -> int:
     for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types):

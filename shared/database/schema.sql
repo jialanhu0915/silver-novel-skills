@@ -464,7 +464,10 @@ CREATE INDEX IF NOT EXISTS idx_novel_frameworks_novel ON novel_frameworks(novel_
 -- chapters.sweet_level: 1-10
 -- chapters.conflict_level: 1-10
 
--- feedbacks.feedback_type: logic/personality/pacing/foreshadowing/information/goldfinger/climax/supporting/antagonist_stupid/female_tool
+-- feedbacks.feedback_type: 与第 5 节 reflection_type 同名（logic/conflict/description_quality/character/
+--   female_character/pace/foreshadow/information/goldfinger/climax/pov/supporting/plot_structure/
+--   male_character/romance_line/bl_relationship/gl_relationship/cosmic_horror/dnd），
+--   另加两个高危标记：antagonist_stupid（反派无脑）/ female_tool（女性角色工具化）
 
 -- character_relationships.relationship_type: family/mentor/ally/rival/enemy/romantic/complex
 -- character_relationships.development_trend: up/down/wave/stable
