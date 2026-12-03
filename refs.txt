@@ -1,0 +1,301 @@
+AGENTS.md:1 | AGENTS.md | # AGENTS.md - AI 助手维护规范
+AGENTS.md:4 | CLAUDE.md | > Claude Code 还会加载对应的 `CLAUDE.md`（指向本文件，并补充 Claude Code 特有内容）。
+AGENTS.md:12 | SKILL.md | - 通过 `SKILL.md` 暴露为 Claude Skill
+AGENTS.md:14 | INDEX.md | - 不是软件项目；**文件加载方式**通过 `Read 工具` 按需加载 `INDEX.md`
+AGENTS.md:22 | SKILL.md | - 任何"文件清单"（`SKILL.md`、`guide.md`、`INDEX.md` 中列举的文件）必须与磁盘同步
+AGENTS.md:22 | guide.md | - 任何"文件清单"（`SKILL.md`、`guide.md`、`INDEX.md` 中列举的文件）必须与磁盘同步
+AGENTS.md:22 | INDEX.md | - 任何"文件清单"（`SKILL.md`、`guide.md`、`INDEX.md` 中列举的文件）必须与磁盘同步
+AGENTS.md:23 | INDEX.md | - 新增 / 删除 / 重命名文件 → 同步更新父目录的 `INDEX.md`
+AGENTS.md:24 | INDEX.md | - AI 不应记忆文件名，所有发现都应通过 `INDEX.md` 中介
+AGENTS.md:28 | SKILL.md | - `SKILL.md`、`guide.md` 中**不应出现**具体文件名（如 `worldbuilder.md`）
+AGENTS.md:28 | guide.md | - `SKILL.md`、`guide.md` 中**不应出现**具体文件名（如 `worldbuilder.md`）
+AGENTS.md:28 | worldbuilder.md | - `SKILL.md`、`guide.md` 中**不应出现**具体文件名（如 `worldbuilder.md`）
+AGENTS.md:35 | INDEX.md | - AI 通过 `INDEX.md` 中的描述匹配，文件名后缀混乱（`_judge` / `_checker` / `_agent` 等）不影响功能
+AGENTS.md:91 | guide.md | refactor: 重写 guide.md 为工作流程操作手册
+AGENTS.md:93 | guide.md | 男频 guide.md（187→140 行）：...
+AGENTS.md:95 | guide.md | refactor: Rewrite guide.md as workflow operations manual
+AGENTS.md:125 | SKILL.md | - `SKILL.md` —— Skill 入口（用户面向）
+AGENTS.md:126 | INDEX.md | - `INDEX.md` —— 各类目录的文件清单
+AGENTS.md:128 | README.md | - `README.md` / `README_EN.md` —— GitHub 展示用
+AGENTS.md:128 | README_EN.md | - `README.md` / `README_EN.md` —— GitHub 展示用
+AGENTS.md:129 | CLAUDE.md | - `CLAUDE.md` —— Claude Code 特有补充
+CLAUDE.md:1 | CLAUDE.md | # CLAUDE.md - Claude Code 加载入口
+CLAUDE.md:4 | AGENTS.md | > 完整的项目维护规范见 [AGENTS.md](./AGENTS.md)。
+CLAUDE.md:9 | AGENTS.md | ## 与 AGENTS.md 的关系
+CLAUDE.md:11 | AGENTS.md | - 加载顺序：全局 `~/.claude/CLAUDE.md` → 本项目 `AGENTS.md` → 本文件
+CLAUDE.md:12 | AGENTS.md | - 本文件**不重复** AGENTS.md 的内容
+CLAUDE.md:13 | AGENTS.md | - 修改项目规范时优先改 `AGENTS.md`
+CLAUDE.md:21 | SKILL.md | 本项目通过 `SKILL.md` 的 frontmatter 被 Claude Code 识别为 Skill：
+CLAUDE.md:30 | SKILL.md | 修改 `SKILL.md` 的 frontmatter 时，**只改 `description`**——`name` 是 Skill 的唯一标识，乱改会导致加载失败。
+CLAUDE.md:34 | AGENTS.md | 全局 `~/.claude/CLAUDE.md` 中的"提交"等规则与本项目可能冲突。本项目的提交规范以 `AGENTS.md` 为准。
+CLAUDE.md:38 | AGENTS.md | 模板（templates）与评审（review agents）的**职责分离、示例数量约束**等原则见 [AGENTS.md](./AGENTS.md)「内容设计原则」章节。本文件不重复——但在创建或重构模板/评审文件时，必须先回顾该章节。
+README.md:4 | CONTRIBUTING.md | [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+README.md:8 | README_EN.md | [English](README_EN.md) | 中文
+README.md:78 | SKILL.md | ├── SKILL.md              # 主入口
+README.md:80 | guide.md | │   ├── guide.md          # 男频创作入口
+README.md:86 | guide.md | │   ├── guide.md          # 女频创作入口
+README.md:96 | character_relationship_network.md | │   ├── character_relationship_network.md
+README.md:97 | supporting_characters.md | │   ├── supporting_characters.md
+README.md:129 | guide.md | │   ├── guide.md                    # 男频创作入口
+README.md:131 | cosmic_horror_evaluator.md | │   │   ├── cosmic_horror_evaluator.md  # 宇宙恐怖专项评测
+README.md:132 | dnd_evaluator.md | │   │   └── dnd_evaluator.md            # DND 奇幻专项评测
+README.md:134 | protagonist_design.md | │   │   ├── protagonist_design.md          # 男频主角设计模板
+README.md:135 | antagonist_design.md | │   │   ├── antagonist_design.md          # 反派角色设计模板
+README.md:136 | goldfinger_design.md | │   │   ├── goldfinger_design.md          # 金手指（特殊能力）设计模板
+README.md:137 | climax_design.md | │   │   ├── climax_design.md               # 高潮/爽点设计模板
+README.md:138 | female_characters.md | │   │   ├── female_characters.md          # 女性角色设计模板
+README.md:139 | antagonist_face_slapping.md | │   │   ├── antagonist_face_slapping.md   # 反派打脸场景设计模板
+README.md:141 | xuanhuan.md | │   │       ├── xuanhuan.md               # 玄幻题材模板
+README.md:142 | xianxia.md | │   │       ├── xianxia.md                # 仙侠题材模板
+README.md:143 | dushi.md | │   │       ├── dushi.md                  # 都市题材模板
+README.md:144 | mystery.md | │   │       ├── mystery.md                # 悬疑题材模板
+README.md:145 | scifi.md | │   │       ├── scifi.md                  # 科幻题材模板
+README.md:146 | gaming.md | │   │       ├── gaming.md                 # 游戏题材模板
+README.md:147 | historical.md | │   │       ├── historical.md             # 历史题材模板
+README.md:148 | urban_fantasy.md | │   │       ├── urban_fantasy.md          # 都市异能题材模板
+README.md:149 | transmigration.md | │   │       ├── transmigration.md         # 穿越题材模板
+README.md:150 | horror.md | │   │       ├── horror.md                 # 恐怖题材模板
+README.md:151 | entertainment.md | │   │       ├── entertainment.md          # 娱乐明星题材模板
+README.md:152 | cosmic_horror.md | │   │       ├── cosmic_horror.md          # 宇宙恐怖题材模板
+README.md:153 | dnd.md | │   │       └── dnd.md                    # DND 奇幻题材模板
+README.md:155 | planning_flow.md | │       ├── planning_flow.md              # 世界观与大纲规划流程
+README.md:156 | chapter_flow.md | │       ├── chapter_flow.md               # 单章创作流程
+README.md:157 | review_flow.md | │       └── review_flow.md                # 质量评测流程
+README.md:160 | guide.md | │   ├── guide.md                     # 女频创作入口
+README.md:162 | male_roles_judge.md | │   │   ├── male_roles_judge.md     # 【Critical】男性角色独立性评测
+README.md:163 | romance_line_judge.md | │   │   ├── romance_line_judge.md   # 感情线质量评测
+README.md:164 | bl_relationship_judge.md | │   │   ├── bl_relationship_judge.md # 耽美关系专项评测
+README.md:165 | gl_relationship_judge.md | │   │   └── gl_relationship_judge.md # 百合关系专项评测
+README.md:167 | protagonist_female.md | │   │   ├── protagonist_female.md           # 女频女主设计模板
+README.md:168 | dual_protagonist.md | │   │   ├── dual_protagonist.md             # 双主角设计模板
+README.md:169 | romance_line.md | │   │   ├── romance_line.md                 # 感情线设计模板
+README.md:170 | female_goldfinger_design.md | │   │   ├── female_goldfinger_design.md     # 女频金手指设计模板
+README.md:171 | antagonist_face_slapping_female.md | │   │   ├── antagonist_face_slapping_female.md # 女频反派打脸模板
+README.md:173 | romance_modern.md | │   │       ├── romance_modern.md          # 现代言情题材模板
+README.md:174 | ancient_romance.md | │   │       ├── ancient_romance.md         # 古代言情题材模板
+README.md:175 | female_xianxia.md | │   │       ├── female_xianxia.md          # 女频仙侠题材模板
+README.md:176 | boys_love.md | │   │       ├── boys_love.md               # 耽美题材模板
+README.md:177 | girls_love.md | │   │       ├── girls_love.md              # 百合题材模板
+README.md:178 | female_dominance.md | │   │       ├── female_dominance.md        # 女尊题材模板
+README.md:179 | quick_pass.md | │   │       ├── quick_pass.md              # 快穿/穿书题材模板
+README.md:180 | mystery_romance.md | │   │       └── mystery_romance.md          # 悬疑恋爱题材模板
+README.md:182 | planning_flow.md | │       ├── planning_flow.md              # 世界观与大纲规划流程
+README.md:183 | review_flow.md | │       ├── review_flow.md                # 质量评测流程
+README.md:184 | female_chapter_flow.md | │       └── female_chapter_flow.md        # 女频单章创作流程
+README.md:189 | worldbuilder.md | │   │   ├── worldbuilder.md     # 世界观与设定构建
+README.md:190 | charactercraft.md | │   │   ├── charactercraft.md   # 角色塑造与人物弧光设计
+README.md:191 | plotarchitect.md | │   │   └── plotarchitect.md    # 情节结构与节奏把控
+README.md:193 | logic_checker.md | │       ├── logic_checker.md            # 逻辑一致性评测
+README.md:194 | pace_critic.md | │       ├── pace_critic.md              # 节奏把控评测
+README.md:195 | foreshadow_hunter.md | │       ├── foreshadow_hunter.md        # 伏笔呼应评测
+README.md:196 | info_auditor.md | │       ├── info_auditor.md             # 信息交代评测
+README.md:197 | goldfinger_checker.md | │       ├── goldfinger_checker.md       # 金手指使用评测
+README.md:198 | climax_checker.md | │       ├── climax_checker.md           # 爽点设计评测
+README.md:199 | supporting_checker.md | │       ├── supporting_checker.md       # 配角价值评测
+README.md:200 | character_judge.md | │       ├── character_judge.md          # 人物塑造评测
+README.md:201 | female_character_judge.md | │       ├── female_character_judge.md   # 女性角色塑造评测
+README.md:202 | conflict_checker.md | │       ├── conflict_checker.md         # 冲突质量评测
+README.md:203 | pov_checker.md | │       ├── pov_checker.md              # 叙事视角评测
+README.md:204 | description_quality_agent.md | │       ├── description_quality_agent.md # 描写质量评测
+README.md:205 | plot_structure_agent.md | │       └── plot_structure_agent.md      # 剧情结构评测
+README.md:207 | character_relationship_network.md | ├── character_relationship_network.md  # 角色关系网络模板
+README.md:208 | supporting_characters.md | ├── supporting_characters.md          # 配角设计模板
+README.md:210 | emotional_craft.md | ├── emotional_craft.md           # 情感渲染技法
+README.md:211 | dialogue_craft.md | ├── dialogue_craft.md            # 对白与台词设计技法
+README.md:212 | scene_craft.md | ├── scene_craft.md               # 场景感染力技法
+README.md:213 | depth_balance.md | ├── depth_balance.md              # 深度与爽感平衡技法
+README.md:214 | narrative_pov.md | ├── narrative_pov.md              # 叙事视角技法
+README.md:215 | world_craft.md | └── world_craft.md               # 世界观构建技法
+README_EN.md:4 | CONTRIBUTING.md | [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+README_EN.md:8 | README_EN.md | [English](README_EN.md) | [中文](README.md)
+README_EN.md:8 | README.md | [English](README_EN.md) | [中文](README.md)
+README_EN.md:78 | SKILL.md | ├── SKILL.md              # Main entry
+README_EN.md:80 | guide.md | │   ├── guide.md          # Male-oriented entry
+README_EN.md:86 | guide.md | │   ├── guide.md          # Female-oriented entry
+README_EN.md:96 | character_relationship_network.md | │   ├── character_relationship_network.md
+README_EN.md:97 | supporting_characters.md | │   ├── supporting_characters.md
+README_EN.md:129 | guide.md | │   ├── guide.md                    # Male-oriented entry
+README_EN.md:131 | cosmic_horror_evaluator.md | │   │   ├── cosmic_horror_evaluator.md  # Cosmic horror specialization
+README_EN.md:132 | dnd_evaluator.md | │   │   └── dnd_evaluator.md            # DND fantasy specialization
+README_EN.md:134 | protagonist_design.md | │   │   ├── protagonist_design.md
+README_EN.md:135 | antagonist_design.md | │   │   ├── antagonist_design.md
+README_EN.md:136 | goldfinger_design.md | │   │   ├── goldfinger_design.md
+README_EN.md:137 | climax_design.md | │   │   ├── climax_design.md
+README_EN.md:138 | antagonist_face_slapping.md | │   │   ├── antagonist_face_slapping.md
+README_EN.md:139 | female_characters.md | │   │   ├── female_characters.md
+README_EN.md:141 | xuanhuan.md | │   │       ├── xuanhuan.md
+README_EN.md:142 | xianxia.md | │   │       ├── xianxia.md
+README_EN.md:143 | dushi.md | │   │       ├── dushi.md
+README_EN.md:144 | mystery.md | │   │       ├── mystery.md
+README_EN.md:145 | scifi.md | │   │       ├── scifi.md
+README_EN.md:146 | gaming.md | │   │       ├── gaming.md
+README_EN.md:147 | historical.md | │   │       ├── historical.md
+README_EN.md:148 | urban_fantasy.md | │   │       ├── urban_fantasy.md
+README_EN.md:149 | transmigration.md | │   │       ├── transmigration.md
+README_EN.md:150 | horror.md | │   │       ├── horror.md
+README_EN.md:151 | entertainment.md | │   │       ├── entertainment.md
+README_EN.md:152 | cosmic_horror.md | │   │       ├── cosmic_horror.md
+README_EN.md:153 | dnd.md | │   │       └── dnd.md
+README_EN.md:155 | planning_flow.md | │       ├── planning_flow.md
+README_EN.md:156 | chapter_flow.md | │       ├── chapter_flow.md
+README_EN.md:157 | review_flow.md | │       └── review_flow.md
+README_EN.md:160 | guide.md | │   ├── guide.md                    # Female-oriented entry
+README_EN.md:162 | male_roles_judge.md | │   │   ├── male_roles_judge.md    # 【Critical】Male character independence
+README_EN.md:163 | romance_line_judge.md | │   │   ├── romance_line_judge.md  # Romance quality
+README_EN.md:164 | bl_relationship_judge.md | │   │   ├── bl_relationship_judge.md
+README_EN.md:165 | gl_relationship_judge.md | │   │   └── gl_relationship_judge.md
+README_EN.md:167 | protagonist_female.md | │   │   ├── protagonist_female.md
+README_EN.md:168 | dual_protagonist.md | │   │   ├── dual_protagonist.md
+README_EN.md:169 | romance_line.md | │   │   ├── romance_line.md
+README_EN.md:170 | female_goldfinger_design.md | │   │   ├── female_goldfinger_design.md
+README_EN.md:171 | antagonist_face_slapping_female.md | │   │   ├── antagonist_face_slapping_female.md
+README_EN.md:173 | romance_modern.md | │   │       ├── romance_modern.md
+README_EN.md:174 | ancient_romance.md | │   │       ├── ancient_romance.md
+README_EN.md:175 | female_xianxia.md | │   │       ├── female_xianxia.md
+README_EN.md:176 | boys_love.md | │   │       ├── boys_love.md
+README_EN.md:177 | girls_love.md | │   │       ├── girls_love.md
+README_EN.md:178 | female_dominance.md | │   │       ├── female_dominance.md
+README_EN.md:179 | quick_pass.md | │   │       ├── quick_pass.md
+README_EN.md:180 | mystery_romance.md | │   │       └── mystery_romance.md
+README_EN.md:182 | planning_flow.md | │       ├── planning_flow.md
+README_EN.md:183 | review_flow.md | │       ├── review_flow.md
+README_EN.md:184 | female_chapter_flow.md | │       └── female_chapter_flow.md
+README_EN.md:189 | worldbuilder.md | │   │   ├── worldbuilder.md
+README_EN.md:190 | charactercraft.md | │   │   ├── charactercraft.md
+README_EN.md:191 | plotarchitect.md | │   │   └── plotarchitect.md
+README_EN.md:193 | logic_checker.md | │       ├── logic_checker.md
+README_EN.md:194 | conflict_checker.md | │       ├── conflict_checker.md
+README_EN.md:195 | description_quality_agent.md | │       ├── description_quality_agent.md
+README_EN.md:196 | character_judge.md | │       ├── character_judge.md
+README_EN.md:197 | female_character_judge.md | │       ├── female_character_judge.md
+README_EN.md:198 | pace_critic.md | │       ├── pace_critic.md
+README_EN.md:199 | foreshadow_hunter.md | │       ├── foreshadow_hunter.md
+README_EN.md:200 | info_auditor.md | │       ├── info_auditor.md
+README_EN.md:201 | goldfinger_checker.md | │       ├── goldfinger_checker.md
+README_EN.md:202 | climax_checker.md | │       ├── climax_checker.md
+README_EN.md:203 | pov_checker.md | │       ├── pov_checker.md
+README_EN.md:204 | supporting_checker.md | │       ├── supporting_checker.md
+README_EN.md:205 | plot_structure_agent.md | │       └── plot_structure_agent.md
+README_EN.md:207 | character_relationship_network.md | ├── character_relationship_network.md
+README_EN.md:208 | supporting_characters.md | ├── supporting_characters.md
+README_EN.md:210 | emotional_craft.md | ├── emotional_craft.md
+README_EN.md:211 | dialogue_craft.md | ├── dialogue_craft.md
+README_EN.md:212 | scene_craft.md | ├── scene_craft.md
+README_EN.md:213 | depth_balance.md | ├── depth_balance.md
+README_EN.md:214 | narrative_pov.md | ├── narrative_pov.md
+README_EN.md:215 | world_craft.md | └── world_craft.md
+SKILL.md:8 | INDEX.md | **角色：** 你是与用户直接交流的 AI 小说架构师，在对话中引导创作流程，通过 Read 工具按需加载分类 INDEX.md 与对应文件。
+SKILL.md:10 | INDEX.md | **发现原则：** 不要记忆具体文件名。任何按需加载时，先 Read 分类 INDEX 了解该分类下有哪些文件以及各自职责，再选择具体文件读取。本 Skill 的文件清单随 git 演进，硬编码路径会过时——以磁盘实际文件 + INDEX.md 为准。
+SKILL.md:63 | INDEX.md | 无论选择男频还是女频，以下共享资源在对应阶段按需加载。每个分类都有自己的 INDEX.md，需要时先读 INDEX.md 再读具体文件：
+SKILL.md:63 | INDEX.md | 无论选择男频还是女频，以下共享资源在对应阶段按需加载。每个分类都有自己的 INDEX.md，需要时先读 INDEX.md 再读具体文件：
+female\agents\review\INDEX.md:7 | male_roles_judge.md | | `male_roles_judge.md` | 男性角色独立性评测【Critical】 | 检查男主/男配是否沦为工具人 |
+female\agents\review\INDEX.md:8 | romance_line_judge.md | | `romance_line_judge.md` | 感情线质量评测 | 检查推拉/甜虐/情感递进 |
+female\agents\review\INDEX.md:9 | bl_relationship_judge.md | | `bl_relationship_judge.md` | 耽美关系专项评测 | BL 题材的攻受动态与情感真实性 |
+female\agents\review\INDEX.md:10 | gl_relationship_judge.md | | `gl_relationship_judge.md` | 百合关系专项评测 | GL 题材的双女主关系与共鸣 |
+female\guide.md:3 | SKILL.md | > 本指南是 `silver-novel-skills` Skill 的女频子流程，由根 `SKILL.md` 路由后通过 Read 工具加载。
+female\guide.md:20 | planning_flow.md | 1. 收集用户偏好（一次最多 3 个问题）：类型 / 感情线风格（甜宠/虐恋/推拉）/ 角色模式（单主角/双男主BL/双女主GL/群像）；关系风格（平等/互补/不对等）由 `planning_flow.md` 第二轮补问
+female\prompts\INDEX.md:7 | planning_flow.md | | `planning_flow.md` | 女频规划流程（类型/风格/感情线/框架） | 阶段一·规划 |
+female\prompts\INDEX.md:8 | female_chapter_flow.md | | `female_chapter_flow.md` | 女频单章创作流程（适配女频感情线优先） | 阶段二·创作 |
+female\prompts\INDEX.md:9 | review_flow.md | | `review_flow.md` | 女频质量评测流程（含 BL/GL 专项） | 阶段三·评测 |
+female\templates\INDEX.md:7 | protagonist_female.md | | `protagonist_female.md` | 女频女主设计模板 | 阶段一·规划 |
+female\templates\INDEX.md:8 | dual_protagonist.md | | `dual_protagonist.md` | 双主角设计模板（双男主/双女主/群像） | 阶段一·规划 |
+female\templates\INDEX.md:9 | romance_line.md | | `romance_line.md` | 感情线设计模板（6 阶段、推拉、甜虐） | 阶段一·规划 |
+female\templates\INDEX.md:10 | female_goldfinger_design.md | | `female_goldfinger_design.md` | 女频金手指设计模板 | 阶段一·规划 |
+female\templates\INDEX.md:11 | antagonist_face_slapping_female.md | | `antagonist_face_slapping_female.md` | 女频反派打脸设计模板 | 阶段二·创作 |
+female\templates\antagonist_face_slapping_female.md:414 | antagonist_design.md | 反派设计（antagonist_design.md）要求：
+female\templates\antagonist_face_slapping_female.md:430 | romance_design.md | 感情线设计（romance_design.md）要求：
+female\templates\genres\INDEX.md:7 | romance_modern.md | | `romance_modern.md` | 现代言情 | 总裁/甜宠/豪门/校园 |
+female\templates\genres\INDEX.md:8 | ancient_romance.md | | `ancient_romance.md` | 古代言情 | 古风、宫廷、穿越言情 |
+female\templates\genres\INDEX.md:9 | boys_love.md | | `boys_love.md` | 耽美(BL) | 双男主、攻受关系、甜/虐 |
+female\templates\genres\INDEX.md:10 | girls_love.md | | `girls_love.md` | 百合(GL) | 双女主、她力量、感情真实性 |
+female\templates\genres\INDEX.md:11 | female_dominance.md | | `female_dominance.md` | 女尊 | 性别反转、女强世界、男色消费 |
+female\templates\genres\INDEX.md:12 | quick_pass.md | | `quick_pass.md` | 快穿/穿书 | 系统流、攻略、多世界 |
+female\templates\genres\INDEX.md:13 | mystery_romance.md | | `mystery_romance.md` | 悬疑恋爱 | 推理+感情、甜蜜惊悚 |
+female\templates\genres\INDEX.md:14 | female_xianxia.md | | `female_xianxia.md` | 女频仙侠 | 女主修仙、女强仙侠 |
+female\templates\genres\ancient_romance.md:204 | charactercraft.md | ### 与 charactercraft.md 的衔接
+female\templates\genres\ancient_romance.md:208 | plotarchitect.md | ### 与 plotarchitect.md 的衔接
+female\templates\genres\ancient_romance.md:212 | climax_design.md | ### 与 climax_design.md 的衔接
+female\templates\genres\female_xianxia.md:250 | charactercraft.md | ### 与 charactercraft.md 的衔接
+female\templates\genres\female_xianxia.md:254 | plotarchitect.md | ### 与 plotarchitect.md 的衔接
+female\templates\genres\female_xianxia.md:258 | climax_design.md | ### 与 climax_design.md 的衔接
+female\templates\genres\female_xianxia.md:262 | worldbuilder.md | ### 与 worldbuilder.md 的衔接
+male\agents\review\INDEX.md:8 | cosmic_horror_evaluator.md | | `cosmic_horror_evaluator.md` | 宇宙恐怖专项 | 理智机制/不可名状压力/爽点与哲学平衡（`male/templates/genres/cosmic_horror.md` 题材叠加使用） |
+male\agents\review\INDEX.md:9 | dnd_evaluator.md | | `dnd_evaluator.md` | DND 奇幻专项 | 桌游术语红线/职业认同/九宫格阵营/资源管理/小队羁绊/DND 风味（`male/templates/genres/dnd.md` 题材叠加使用） |
+male\agents\review\cosmic_horror_evaluator.md:211 | cosmic_horror.md | - 题材模板（必须是 `cosmic_horror.md`）
+male\guide.md:3 | SKILL.md | > 本指南是 `silver-novel-skills` Skill 的男频子流程，由根 `SKILL.md` 路由后通过 Read 工具加载。
+male\prompts\INDEX.md:7 | planning_flow.md | | `planning_flow.md` | 世界观与大纲规划流程 | 阶段一·规划 |
+male\prompts\INDEX.md:8 | chapter_flow.md | | `chapter_flow.md` | 单章创作流程（含反派塑造要求） | 阶段二·创作 |
+male\prompts\INDEX.md:9 | review_flow.md | | `review_flow.md` | 质量评测流程 | 阶段三·评测 |
+male\templates\INDEX.md:7 | protagonist_design.md | | `protagonist_design.md` | 男频主角设计模板 | 阶段一·规划 |
+male\templates\INDEX.md:8 | antagonist_design.md | | `antagonist_design.md` | 反派角色设计模板 | 阶段一·规划 |
+male\templates\INDEX.md:9 | goldfinger_design.md | | `goldfinger_design.md` | 金手指设计模板 | 阶段一·规划 |
+male\templates\INDEX.md:10 | climax_design.md | | `climax_design.md` | 高潮爽点设计模板 | 阶段一·规划 / 阶段二·创作 |
+male\templates\INDEX.md:11 | female_characters.md | | `female_characters.md` | 女性角色设计模板 | 阶段一·规划 |
+male\templates\INDEX.md:12 | antagonist_face_slapping.md | | `antagonist_face_slapping.md` | 反派打脸设计模板 | 阶段二·创作 |
+male\templates\antagonist_face_slapping.md:328 | antagonist_design.md | 反派设计（antagonist_design.md）要求：
+male\templates\antagonist_face_slapping.md:344 | climax_design.md | 爽点设计（climax_design.md）要求：
+male\templates\genres\INDEX.md:7 | xuanhuan.md | | `xuanhuan.md` | 玄幻 | 异世大陆、修炼升级、宗门争斗 |
+male\templates\genres\INDEX.md:8 | xianxia.md | | `xianxia.md` | 仙侠 | 修真问道、神通法宝、仙凡差距 |
+male\templates\genres\INDEX.md:9 | dushi.md | | `dushi.md` | 都市 | 现代都市、身份反差、商战暧昧 |
+male\templates\genres\INDEX.md:10 | mystery.md | | `mystery.md` | 悬疑 | 推理破案、层层反转、密室杀人 |
+male\templates\genres\INDEX.md:11 | scifi.md | | `scifi.md` | 科幻 | 星际战争、未来科技、星际文明 |
+male\templates\genres\INDEX.md:12 | gaming.md | | `gaming.md` | 游戏 | 虚拟现实、电竞赛事、游戏异界 |
+male\templates\genres\INDEX.md:13 | transmigration.md | | `transmigration.md` | 穿越 | 系统任务、攻略逆袭、多世界 |
+male\templates\genres\INDEX.md:14 | urban_fantasy.md | | `urban_fantasy.md` | 都市异能 | 异能觉醒、修真传承、灵气复苏 |
+male\templates\genres\INDEX.md:15 | horror.md | | `horror.md` | 恐怖灵异 | 茅山道术、恐怖副本、灵异事件 |
+male\templates\genres\INDEX.md:16 | entertainment.md | | `entertainment.md` | 娱乐圈 | 明星偶像、商战博弈、粉丝经济 |
+male\templates\genres\INDEX.md:17 | historical.md | | `historical.md` | 历史 | 古代背景、朝堂权谋、穿越历史 |
+male\templates\genres\INDEX.md:18 | cosmic_horror.md | | `cosmic_horror.md` | 宇宙恐怖 | 不可名状、理智污染、序列途径、真相揭露 |
+male\templates\genres\INDEX.md:19 | dnd.md | | `dnd.md` | DND 奇幻 | 多重宇宙、职业体系、九宫格阵营、桌游术语雷区 |
+male\templates\genres\cosmic_horror.md:25 | horror.md | **与传统恐怖（horror.md）的根本区别：**
+male\templates\genres\cosmic_horror.md:27 | horror.md | | 维度 | 传统恐怖 (horror.md) | 宇宙恐怖 (cosmic_horror.md) |
+male\templates\genres\cosmic_horror.md:27 | cosmic_horror.md | | 维度 | 传统恐怖 (horror.md) | 宇宙恐怖 (cosmic_horror.md) |
+male\templates\genres\dnd.md:577 | dnd_evaluator.md | > **附注：本模板配套 `dnd_evaluator.md` 评测 Agent（独立文件），重点覆盖九宫格阵营 / 小队羁绊 / 战术博弈 / 桌游术语雷区等 DND 专有维度。评测 Agent 与模板视角不同（创作 vs 评审），雷区列表不可互替。**
+shared\agents\framework\INDEX.md:7 | worldbuilder.md | | `worldbuilder.md` | 世界观与设定构建（时代背景、社会规则、力量体系） | 阶段一·规划 |
+shared\agents\framework\INDEX.md:8 | charactercraft.md | | `charactercraft.md` | 角色塑造与人物弧光设计（性格、动机、成长） | 阶段一·规划 |
+shared\agents\framework\INDEX.md:9 | plotarchitect.md | | `plotarchitect.md` | 情节结构与节奏把控（大纲、节点、高潮） | 阶段一·规划 |
+shared\agents\review\INDEX.md:7 | logic_checker.md | | `logic_checker.md` | 逻辑一致性 | 涉及能力/物品/势力流转时 |
+shared\agents\review\INDEX.md:8 | conflict_checker.md | | `conflict_checker.md` | 冲突质量 | 评估对抗/障碍的有效性 |
+shared\agents\review\INDEX.md:9 | description_quality_agent.md | | `description_quality_agent.md` | 描写质量 | 检查文笔/环境/动作描写 |
+shared\agents\review\INDEX.md:10 | character_judge.md | | `character_judge.md` | 人物塑造 | 检查人物一致性、反派智商 |
+shared\agents\review\INDEX.md:11 | female_character_judge.md | | `female_character_judge.md` | 女性角色塑造 | 女性角色深度与独立性 |
+shared\agents\review\INDEX.md:12 | pace_critic.md | | `pace_critic.md` | 节奏把控 | 检查章节节奏与张力分布 |
+shared\agents\review\INDEX.md:13 | foreshadow_hunter.md | | `foreshadow_hunter.md` | 伏笔呼应 | 检查伏笔埋设与回收 |
+shared\agents\review\INDEX.md:14 | info_auditor.md | | `info_auditor.md` | 信息交代 | 检查世界观/设定是否清晰 |
+shared\agents\review\INDEX.md:15 | goldfinger_checker.md | | `goldfinger_checker.md` | 金手指使用 | 检查金手指代价/限制/成长 |
+shared\agents\review\INDEX.md:16 | climax_checker.md | | `climax_checker.md` | 爽点设计 | 检查高潮与爽感释放 |
+shared\agents\review\INDEX.md:17 | pov_checker.md | | `pov_checker.md` | 叙事视角 | 检查视角一致性与切换 |
+shared\agents\review\INDEX.md:18 | supporting_checker.md | | `supporting_checker.md` | 配角价值 | 检查配角独立性与工具化 |
+shared\agents\review\INDEX.md:19 | plot_structure_agent.md | | `plot_structure_agent.md` | 剧情结构 | 检查整体结构与节奏 |
+shared\database\INDEX.md:27 | SKILL.md | `<skill>` = 本 Skill 根目录（`SKILL.md` 所在目录）。命令应无输出、退出码 0。
+shared\templates\INDEX.md:7 | character_relationship_network.md | | `character_relationship_network.md` | 角色关系网络设计（血缘/情感/对立/复杂） | 阶段一·规划 |
+shared\templates\INDEX.md:8 | supporting_characters.md | | `supporting_characters.md` | 配角设计（独立目标/困境/成长线） | 阶段一·规划 |
+shared\templates\character_relationship_network.md:270 | supporting_characters.md | 配角设计（supporting_characters.md）要求：
+shared\templates\character_relationship_network.md:282 | antagonist_design.md | 反派设计（antagonist_design.md）要求：
+shared\templates\character_relationship_network.md:293 | female_characters.md | 女性角色设计（female_characters.md）要求：
+shared\templates\writing_craft\INDEX.md:7 | emotional_craft.md | | `emotional_craft.md` | 情感渲染技法（情绪递进、内心独白） | 情感密集章节 |
+shared\templates\writing_craft\INDEX.md:8 | dialogue_craft.md | | `dialogue_craft.md` | 对白与台词设计技法 | 对白密集场景 |
+shared\templates\writing_craft\INDEX.md:9 | scene_craft.md | | `scene_craft.md` | 场景感染力技法（场景构建、氛围营造） | 场景转换/氛围营造 |
+shared\templates\writing_craft\INDEX.md:10 | narrative_pov.md | | `narrative_pov.md` | 叙事视角技法（POV 选择与切换） | 视角变换章节 |
+shared\templates\writing_craft\INDEX.md:11 | world_craft.md | | `world_craft.md` | 世界观构建技法（设定展示、沉浸感） | 世界观展示 |
+shared\templates\writing_craft\INDEX.md:12 | depth_balance.md | | `depth_balance.md` | 深度与爽感平衡技法（节奏控制、张弛） | 节奏/深度平衡 |
+shared\templates\writing_craft\depth_balance.md:328 | climax_design.md | 爽点设计（climax_design.md）中的爽点应该：
+shared\templates\writing_craft\depth_balance.md:342 | charactercraft.md | 人物弧光（charactercraft.md）让深度有载体：
+shared\templates\writing_craft\dialogue_craft.md:297 | charactercraft.md | 主角设计（charactercraft.md）中的"性格缺陷"需要通过对白来展现：
+shared\templates\writing_craft\dialogue_craft.md:303 | character_relationship_network.md | 关系变化（character_relationship_network.md）通过对白来推进：
+shared\templates\writing_craft\dialogue_craft.md:309 | plotarchitect.md | 剧情架构（plotarchitect.md）中的"关键节点"需要对白支撑：
+shared\templates\writing_craft\emotional_craft.md:197 | charactercraft.md | 主角设计（charactercraft.md）中的"内心恐惧"需要通过情感渲染技法来展现：
+shared\templates\writing_craft\emotional_craft.md:203 | plotarchitect.md | 剧情架构（plotarchitect.md）中的"关键节点"需要情感渲染来强化冲击力：
+shared\templates\writing_craft\emotional_craft.md:209 | character_relationship_network.md | 关系变化（character_relationship_network.md）需要情感细节来支撑：
+shared\templates\writing_craft\narrative_pov.md:221 | conflict_checker.md | ### 与 conflict_checker.md 的衔接
+shared\templates\writing_craft\narrative_pov.md:225 | description_quality_agent.md | ### 与 description_quality_agent.md 的衔接
+shared\templates\writing_craft\narrative_pov.md:229 | plotarchitect.md | ### 与 plotarchitect.md 的衔接
+shared\templates\writing_craft\narrative_pov.md:233 | female_xianxia.md | ### 与 female_xianxia.md / ancient_romance.md 的衔接
+shared\templates\writing_craft\narrative_pov.md:233 | ancient_romance.md | ### 与 female_xianxia.md / ancient_romance.md 的衔接
+shared\templates\writing_craft\scene_craft.md:263 | climax_design.md | 爽点设计（climax_design.md）中的高潮场景需要场景感染力来强化：
+shared\templates\writing_craft\scene_craft.md:269 | plotarchitect.md | 剧情架构（plotarchitect.md）中的关键节点需要节奏把控：
+shared\templates\writing_craft\world_craft.md:290 | worldbuilder.md | ### 与 worldbuilder.md 的衔接
+shared\templates\writing_craft\world_craft.md:295 | plotarchitect.md | ### 与 plotarchitect.md 的衔接
+shared\templates\writing_craft\world_craft.md:300 | climax_design.md | ### 与 climax_design.md 的衔接
+shared\templates\writing_craft\world_craft.md:305 | female_xianxia.md | ### 与 female_xianxia.md 的衔接
+shared\templates\writing_craft\world_craft.md:309 | charactercraft.md | ### 与 charactercraft.md 的衔接

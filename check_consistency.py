@@ -327,8 +327,29 @@ def check_reflection_types() -> None:
             add("P1", "feedback-type", "shared/database/schema.sql", f"feedback_type 缺维度键：{sorted(missing)}")
 
 
+def check_agent_refs() -> None:
+    """review_flow 里点名的 XxxChecker/Judge/Agent 必须有对应的 .md 文件。"""
+    stems = set()
+    for d in ("shared/agents/review", "male/agents/review", "female/agents/review"):
+        stems |= {f.stem for f in (ROOT / d).glob("*.md") if f.name != "INDEX.md"}
+
+    def to_snake(name: str) -> str:
+        return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+
+    for branch in ("male", "female"):
+        flow = ROOT / branch / "prompts" / "review_flow.md"
+        if not flow.exists():
+            continue
+        for lineno, line in enumerate(flow.read_text(encoding="utf-8").splitlines(), 1):
+            m = re.match(r"###\s+[\d.]+\s+([A-Za-z]+(?:Checker|Judge|Agent|Critic|Hunter|Auditor|Evaluator))\b", line)
+            if not m:
+                continue
+            if to_snake(m.group(1)) not in stems:
+                add("P0", "agent-ref", f"{rel(flow)}:{lineno}", f"点名的 {m.group(1)} 没有对应 md 文件（找 {to_snake(m.group(1))}.md）")
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs):
         fn()
 
     if not violations:
