@@ -24,9 +24,9 @@ novels/<slug>/outline.md    ← 框架速查
 sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql
 ```
 
-`<skill>` = 本 Skill 根目录（`SKILL.md` 所在目录）。
+`<skill>` = 本 Skill 根目录（`SKILL.md` 所在目录）。命令应无输出、退出码 0。
 
-> **会报错，属预期：** `schema.sql` 末尾第 6 节是 `?` 占位符的 INSERT 模板（供查阅字段顺序，不是初始化数据），执行时会刷出一批 `NOT NULL constraint failed`。只要下列校验通过即初始化成功，无需处理报错。
+> `schema.sql` 第 6 节（INSERT 模板）已整段包在块注释内，不会被执行。需要写入时把对应模板拷出来，把 `?` 换成实际值。
 
 校验：
 

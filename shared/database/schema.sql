@@ -519,8 +519,10 @@ CREATE INDEX IF NOT EXISTS idx_novel_frameworks_novel ON novel_frameworks(novel_
 -- =============================================================================
 -- 使用方式：所有评测/写入操作都参考下面的 INSERT 模板。
 -- 字段名以本文件为准；md 文件不再嵌入 SQL，避免字段漂移。
-
-
+--
+-- 本节整段包在块注释内：它们含 ? 占位符，直接执行会全部报 NOT NULL。
+-- 建库时跳过本节；需要写入时，把对应模板拷出来，把占位符换成实际值。
+/* =============================================================================
 -- -----------------------------------------------------------------------------
 -- 6.1 novels
 -- -----------------------------------------------------------------------------
@@ -628,7 +630,7 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?);
 INSERT INTO chapters (novel_id, chapter_number, title, summary, content,
                       word_count, key_events, characters_involved,
                       factions_involved, items_involved, plot_progression)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 -- 女频（含 protagonist_type/relationship_stage/sweet_level/conflict_level）
 INSERT INTO chapters (novel_id, title, chapter_number, word_count,
@@ -784,3 +786,4 @@ VALUES (?, ?, ?, ?, ?, ?);
 -- -----------------------------------------------------------------------------
 INSERT INTO user_preference (id, genre_id, preference_type, question)
 VALUES (?, ?, ?, ?);
+*/

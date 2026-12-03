@@ -1,0 +1,10 @@
+# 本地配置与运行时产物
+.claude/settings.local.json
+
+# SQLite 库文件（一小说一库，不随仓库分发）
+*.db
+*.db-journal
+*.db-wal
+
+# 生成的小说正文与状态目录
+novels/
