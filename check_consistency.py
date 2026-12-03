@@ -543,8 +543,48 @@ def check_orphan_fragment() -> None:
                 add("P1", "orphan-fragment", f"{rel(p)}:{i + 1}", f"本行是上一行的尾巴：{cur[:40]!r}")
 
 
+# 允许单边写入的表（女频专属 / 快穿专属），不算不对称
+ONE_SIDED_OK = {"romance_lines", "system_tasks"}
+
+# 入库区必须写到的章节字段（评测 Agent 会消费）
+REQUIRED_CHAPTER_FIELDS = ("word_count", "summary", "content")
+
+
+def _persist_region(path: pathlib.Path) -> str:
+    text = path.read_text(encoding="utf-8")
+    for marker in ("## 章节入库", "## 七、章节入库与记录字段"):
+        if marker in text:
+            return text.split(marker, 1)[1].split("\n## ", 1)[0]
+    return ""
+
+
+def check_write_symmetry() -> None:
+    """男女频的入库义务必须对称（除允许的单边表），且关键字段必须写到。"""
+    schema = (ROOT / "shared/database/schema.sql").read_text(encoding="utf-8")
+    tables = set(re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)", schema))
+    regions = {
+        "male": _persist_region(ROOT / "male/prompts/chapter_flow.md"),
+        "female": _persist_region(ROOT / "female/prompts/female_chapter_flow.md"),
+    }
+    written = {k: {t for t in tables if t in v} for k, v in regions.items()}
+    only_male = written["male"] - written["female"] - ONE_SIDED_OK
+    only_female = written["female"] - written["male"] - ONE_SIDED_OK
+    for t in sorted(only_male):
+        add("P1", "write-symmetry", "female/prompts/female_chapter_flow.md", f"男频入库写了 {t}，女频没写")
+    for t in sorted(only_female):
+        add("P1", "write-symmetry", "male/prompts/chapter_flow.md", f"女频入库写了 {t}，男频没写")
+
+    for branch, region in regions.items():
+        if not region:
+            add("P0", "persist-region", f"{branch}/prompts", "找不到入库小节")
+            continue
+        for field in REQUIRED_CHAPTER_FIELDS:
+            if field not in region:
+                add("P1", "persist-field", f"{branch}/prompts", f"入库小节没有写到 chapters.{field}")
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment, check_write_symmetry):
         fn()
 
     if not violations:

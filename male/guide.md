@@ -41,7 +41,7 @@
 1. Read `male/prompts/chapter_flow.md`，按其步骤推进（含反派塑造要求）
 2. **写作技法：** Read `shared/templates/writing_craft/INDEX.md` → 按当前章节焦点选择 1 个（情感/对白/场景/视角/世界观/深度平衡）
 3. 每章创作前查询数据库（最近 10 章概要、角色状态、势力、物品、待回收伏笔；建库与写入规格见 `shared/database/INDEX.md`）
-4. 每章完成后入库：章节内容（含 `chapters.summary` 一句话概要）、角色事件、物品事件、势力事件；**并回写主表** `characters`（status / current_location / power_tier / sanity）、`factions`、`items`；正文同时落盘 `novels/<slug>/chapters/chNNN.txt`
+4. 每章完成后入库：章节内容（含 `chapters.summary` 一句话概要）、角色事件、物品事件、势力事件、关系事件、伏笔（新埋 / 回收置 `recovered`）；**并回写主表** `characters`（status / current_location / power_tier / sanity）、`factions`、`items`；正文同时落盘 `novels/<slug>/chapters/chNNN.txt`
 5. 反派塑造质量标记：`chapters.antagonist_quality` ∈ {intelligent, average, brainless}
 6. ⏸ 每章完成后等待用户审批
 

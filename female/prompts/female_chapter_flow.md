@@ -265,11 +265,13 @@ Chapter X: 关键事件
 
 每章完成后必须写入。不回写主表的话，下一章读到的是阶段一的初始值。
 
-1. 章节：`chapters`（含 `summary` 一句话概要、`content` 正文）
+1. 章节：`chapters`（含 `word_count` 字数、`summary` 一句话概要、`content` 正文）
 2. 事件：`character_events`、`faction_events`（如有）、`item_events`（如有）、`relationship_events`（关系有变化时）
 3. 感情线：`romance_lines` 的 `current_stage` / `tension_level`（本章推进了阶段才更新）
 4. 回写主表：`characters`（`status` / `current_location` / `abilities` / `power_tier` / `sanity`）、`factions`（状态与地盘）、`items`（`current_holder` / `location`）
-5. 正文落盘：`novels/<slug>/chapters/chNNN.txt`
+5. 伏笔：新埋的插入 `frameworks`（`type='foreshadow'`, `status='pending'`）；本章回收的把 `status` 改为 `'recovered'`
+6. 快穿题材：本章任务进度 → `system_tasks`（新任务插入 / 已有任务更新 `status`）
+7. 正文落盘：`novels/<slug>/chapters/chNNN.txt`
 
 > 字段定义见 `shared/database/schema.sql`（表名：`chapters`）
 

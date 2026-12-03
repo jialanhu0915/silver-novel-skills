@@ -196,10 +196,12 @@
 2. **提取关键事件**：识别本章发生的重大事件
 3. **识别涉及角色/势力/物品**：列出所有出现的实体
 4. **更新数据库**：
-   - 章节入库（含一句话概要 → `chapters.summary`）
-   - 角色事件入库
-   - 物品事件入库（如有）
-   - 势力事件入库（如有）
+   - 章节：`chapters`（含 `word_count` 字数、`summary` 一句话概要、`content` 正文）
+   - 角色事件：`character_events`
+   - 物品事件（如有）：`item_events`
+   - 势力事件（如有）：`faction_events`
+   - 关系事件（关系有变化时）：`relationship_events`
+   - 伏笔：`frameworks`（新埋 `type='foreshadow'` + `status='pending'`；本章回收的改 `status='recovered'`）
    - **回写主表**：把本章结果应用到当前状态——`characters`（`status` / `current_location` / `abilities` / `power_tier` / `sanity`）、`factions`（状态与地盘）、`items`（`current_holder` / `location`）。不回写则第 2 章起读到的永远是阶段一初始值
 
 5. **反派塑造记录**（新增）：
