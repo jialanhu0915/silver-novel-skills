@@ -68,6 +68,7 @@ description: Use when user wants to create AI-assisted web novels, including mal
 | 通用评测 Agent | 13 个跨题材评测维度 | `shared/agents/review/INDEX.md` | 阶段三·评测 |
 | 写作技法模块 | 6 个场景级技法 | `shared/templates/writing_craft/INDEX.md` | 阶段二·创作（按章节焦点） |
 | 通用模板 | 角色关系网络 / 配角设计 | `shared/templates/INDEX.md` | 阶段一·规划（按需） |
+| 状态持久化 | 建库 / 写入时机 / 降级规格 | `shared/database/INDEX.md` | 阶段一末尾（建库）、阶段二每章前后 |
 
 男频/女频各自的专项模板和评测 Agent 也有 INDEX，加载入口在「快速开始」各阶段说明中。
 

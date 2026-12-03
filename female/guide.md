@@ -40,8 +40,8 @@
 
 1. Read `female/prompts/female_chapter_flow.md`，按其步骤推进（重点：感情线推进、心理描写、微表情）
 2. **写作技法：** Read `shared/templates/writing_craft/INDEX.md` → 按当前章节焦点选择 1 个（情感/对白/场景/视角/世界观/深度平衡）
-3. 每章创作前查询数据库（最近 10 章概要、角色状态、感情线阶段、待回收伏笔）
-4. 每章完成后入库：章节内容、角色事件、感情线进展、伏笔更新
+3. 每章创作前查询数据库（最近 10 章概要、角色状态、感情线阶段、待回收伏笔；建库与写入规格见 `shared/database/INDEX.md`）
+4. 每章完成后入库：章节内容、角色事件、感情线进展、伏笔更新；正文同时落盘 `novels/<slug>/chapters/chNNN.txt`
 5. ⏸ 每章完成后等待用户审批
 
 **进入条件：** 用户确认框架完成
@@ -237,5 +237,5 @@
 
 ---
 
-> 数据库表结构、十五维评测体系等通用信息见根 `SKILL.md`。
+> 数据库建库与写入规格见 `shared/database/INDEX.md`，字段定义见 `shared/database/schema.sql`。
 > 评测由 `shared/agents/review/INDEX.md`（13 个通用 Agent）+ `female/agents/review/INDEX.md`（4 个女频专项）执行。

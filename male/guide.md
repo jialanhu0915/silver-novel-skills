@@ -40,8 +40,8 @@
 
 1. Read `male/prompts/chapter_flow.md`，按其步骤推进（含反派塑造要求）
 2. **写作技法：** Read `shared/templates/writing_craft/INDEX.md` → 按当前章节焦点选择 1 个（情感/对白/场景/视角/世界观/深度平衡）
-3. 每章创作前查询数据库（最近 10 章概要、角色状态、势力、物品、待回收伏笔）
-4. 每章完成后入库：章节内容、角色事件、物品事件、势力事件
+3. 每章创作前查询数据库（最近 10 章概要、角色状态、势力、物品、待回收伏笔；建库与写入规格见 `shared/database/INDEX.md`）
+4. 每章完成后入库：章节内容、角色事件、物品事件、势力事件；正文同时落盘 `novels/<slug>/chapters/chNNN.txt`
 5. 反派塑造质量标记：`chapters.antagonist_quality` ∈ {intelligent, average, brainless}
 6. ⏸ 每章完成后等待用户审批
 
@@ -136,5 +136,5 @@
 
 ---
 
-> 数据库表结构、十五维评测体系等通用信息见根 `SKILL.md`。
+> 数据库建库与写入规格见 `shared/database/INDEX.md`，字段定义见 `shared/database/schema.sql`。
 > 评测由 `shared/agents/review/INDEX.md` 中的 13 个 Agent 执行，本文件不重复列检查清单。

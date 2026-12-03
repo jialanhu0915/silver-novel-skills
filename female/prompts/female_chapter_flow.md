@@ -253,6 +253,7 @@ Chapter X: 关键事件
 - [ ] 甜点到位 ✅/❌
 - [ ] 比例合理 ✅/❌
 - [ ] 与前文衔接 ✅/❌
+```
 
 ---
 
@@ -261,6 +262,8 @@ Chapter X: 关键事件
 > 字段定义见 `shared/database/schema.sql`（表名：`chapters`）
 
 核心字段：`novel_id`、`title`、`chapter_number`、`word_count`、`protagonist_type`、`relationship_stage`、`sweet_level`、`conflict_level`
+
+正文落盘：`novels/<slug>/chapters/chNNN.txt`（UTF-8 纯文本），内容与 `chapters.content` 一致；建库与写入规格见 `shared/database/INDEX.md`。
 
 ---
 

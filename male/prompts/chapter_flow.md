@@ -205,6 +205,11 @@
    - 记录本章反派的嘲讽方式
    - 评估反派是否有智慧
    - 如有"无脑嘲讽"倾向，需标记
+
+6. **正文落盘**：
+   - 写入 `novels/<slug>/chapters/chNNN.txt`（UTF-8 纯文本，不加 Markdown 标记）
+   - 内容与 `chapters.content` 一致
+   - 建库与写入规格见 `shared/database/INDEX.md`
 ```
 
 ## 反派塑造质量标记
