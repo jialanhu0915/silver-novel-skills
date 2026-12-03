@@ -303,4 +303,4 @@ B. AI自主设定 - 由AI根据类型模板程序化生成全部细节
 4. `frameworks.type` 只能用以下字面值：`world_structure` / `power_system` / `plot_node` / `goldfinger` / `relationship_network` / `foreshadow` / `climax_scene`（模板见 `schema.sql` 6.2）
 5. 字段定义见 `shared/database/schema.sql`，建库与写入规格见 `shared/database/INDEX.md`
 
-> 未建库不要进入阶段二——阶段二每章创作前要先查询这些表。
+> 未建库不要进入「逐章创作」阶段——该阶段每章创作前要先查询这些表。

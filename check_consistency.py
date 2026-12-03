@@ -486,8 +486,28 @@ def check_write_templates() -> None:
             add("P1", "write-template", "shared/database/INDEX.md", f"{table} 被要求写入，但 schema 无 INSERT 模板")
 
 
+def check_schema_executes() -> None:
+    """schema.sql 必须能被 sqlite3 完整执行，并建出声称数量的表。"""
+    import sqlite3
+
+    path = ROOT / "shared/database/schema.sql"
+    sql = path.read_text(encoding="utf-8")
+    try:
+        conn = sqlite3.connect(":memory:")
+        conn.executescript(sql)
+        rows = conn.execute(
+            "select name from sqlite_master where type='table' and name not like 'sqlite_%'"
+        ).fetchall()
+        conn.close()
+    except Exception as exc:  # noqa: BLE001 - 报告任意 SQL 错误
+        add("P0", "schema-exec", "shared/database/schema.sql", f"执行失败：{exc}")
+        return
+    if len(rows) != 23:
+        add("P1", "schema-exec", "shared/database/schema.sql", f"建出 {len(rows)} 张表，文档声称 23 张")
+
+
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes):
         fn()
 
     if not violations:

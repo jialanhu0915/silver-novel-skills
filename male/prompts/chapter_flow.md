@@ -200,7 +200,7 @@
    - 角色事件入库
    - 物品事件入库（如有）
    - 势力事件入库（如有）
-   - **回写主表**：把本章结果应用到当前状态——`characters`（`status` / `current_location` / `abilities`）、`factions`（状态与地盘）、`items`（`current_holder` / `location`）。不回写则第 2 章起读到的永远是阶段一初始值
+   - **回写主表**：把本章结果应用到当前状态——`characters`（`status` / `current_location` / `abilities` / `power_tier` / `sanity`）、`factions`（状态与地盘）、`items`（`current_holder` / `location`）。不回写则第 2 章起读到的永远是阶段一初始值
 
 5. **反派塑造记录**（新增）：
    - 记录本章反派的嘲讽方式

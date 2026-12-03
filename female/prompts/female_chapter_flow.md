@@ -268,7 +268,7 @@ Chapter X: 关键事件
 1. 章节：`chapters`（含 `summary` 一句话概要、`content` 正文）
 2. 事件：`character_events`、`faction_events`（如有）、`item_events`（如有）、`relationship_events`（关系有变化时）
 3. 感情线：`romance_lines` 的 `current_stage` / `tension_level`（本章推进了阶段才更新）
-4. 回写主表：`characters`（`status` / `current_location` / `abilities`）、`factions`（状态与地盘）、`items`（`current_holder` / `location`）
+4. 回写主表：`characters`（`status` / `current_location` / `abilities` / `power_tier` / `sanity`）、`factions`（状态与地盘）、`items`（`current_holder` / `location`）
 5. 正文落盘：`novels/<slug>/chapters/chNNN.txt`
 
 > 字段定义见 `shared/database/schema.sql`（表名：`chapters`）

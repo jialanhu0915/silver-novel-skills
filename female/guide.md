@@ -17,7 +17,7 @@
 
 **AI 动作：**
 
-1. 收集用户偏好（一次最多 3 个问题）：类型 / 感情线风格（甜宠/虐恋/推拉）/ 角色模式（单主角/双男主BL/双女主GL/群像）；关系风格（平等/互补/不对等）由 `planning_flow.md` 第二轮补问
+1. 收集用户偏好（一次最多 4 个问题）：类型 / 主角模式（单主角/双男主BL/双女主GL/群像）/ 风格基调 / 篇幅目标；感情线风格、双主关系、男性角色定位、被拯救接受度由 `planning_flow.md` 第二轮补问
 2. Read `female/prompts/planning_flow.md`，按其步骤推进
 3. 在以下节点按需 Read INDEX 选择文件（**一次只加载 1 个 Agent**）：
    - **题材模板：** Read `female/templates/genres/INDEX.md` → 选择 1 个对应题材
@@ -41,7 +41,7 @@
 1. Read `female/prompts/female_chapter_flow.md`，按其步骤推进（重点：感情线推进、心理描写、微表情）
 2. **写作技法：** Read `shared/templates/writing_craft/INDEX.md` → 按当前章节焦点选择 1 个（情感/对白/场景/视角/世界观/深度平衡）
 3. 每章创作前查询数据库（最近 10 章概要、角色状态、感情线阶段、待回收伏笔；建库与写入规格见 `shared/database/INDEX.md`）
-4. 每章完成后入库：章节内容、角色事件、感情线进展、伏笔更新；正文同时落盘 `novels/<slug>/chapters/chNNN.txt`
+4. 每章完成后入库：章节内容（含 `chapters.summary` 一句话概要）、角色事件、感情线进展、伏笔更新；**并回写主表** `characters`（status / current_location / power_tier / sanity）、`factions`、`items`；正文同时落盘 `novels/<slug>/chapters/chNNN.txt`
 5. ⏸ 每章完成后等待用户审批
 
 **进入条件：** 用户确认框架完成

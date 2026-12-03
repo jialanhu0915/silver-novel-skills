@@ -79,6 +79,8 @@ CREATE TABLE IF NOT EXISTS characters (
     relationship_with_protagonist TEXT,     -- 【已废弃】旧列，勿写入，取值域与上一列不兼容
     status TEXT DEFAULT 'alive',
     current_location TEXT,                  -- 当前所在地（续写时维持空间连续性）
+    power_tier TEXT,                        -- 当前修为/序列/职业等级（宇宙恐怖/DND 题材用）
+    sanity INTEGER,                         -- 当前理智值（宇宙恐怖题材用）
     first_chapter INTEGER,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -457,6 +459,7 @@ CREATE INDEX IF NOT EXISTS idx_novel_frameworks_novel ON novel_frameworks(novel_
 -- characters.is_killer: 1/0 (悬疑题材)
 
 -- chapters.antagonist_quality: intelligent/average/brainless
+-- chapters.status: draft/approved/revising（approved = 用户已审批通过）
 -- chapters.female_character_quality: independent/average/tool
 -- chapters.protagonist_depth_quality: deep/average/shallow
 -- chapters.goldfinger_usage_quality: proper/overused/abused
