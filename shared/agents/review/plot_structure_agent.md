@@ -8,8 +8,8 @@
 
 ## 场景类型分类
 
-> 本表是场景类型枚举的**唯一清单**。`chapter_flow` / `review_flow` / `planning_flow`
-> 只引用本表，不再各自复制——`chapters.scene_type` 的合法取值就是下面两表里的类型名。
+> 写作者侧的清单在 `male/prompts/planning_flow.md` 与 `female/prompts/planning_flow.md` 的「场景类型说明」
+> （写作者不读本目录）。两侧类型名必须一致（男频 11 / 女频 11）；本表多出的「描述 / 目的」仅供评测参考。
 
 ### 男频场景类型
 
