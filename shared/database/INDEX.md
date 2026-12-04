@@ -30,6 +30,33 @@ sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql
 
 > `schema.sql` 第 6 节（INSERT 模板）已整段包在块注释内，不会被执行。需要写入时把对应模板拷出来，把 `?` 换成实际值。
 
+**正文入库要用参数绑定，不要用 `readfile()`。**
+`chapters.content` 是 `TEXT`，而 sqlite3 CLI 的 `readfile()` 会把文件读成 `BLOB` 存进去。
+存成 BLOB 后：`typeof(content)` 是 `blob`、`length(content)` 返回**字节数**而不是字数、
+`content LIKE '%…%'` 与全文检索全部失效——而且当时看不出来，正文读回来还是对的。
+
+正解是任何语言的参数绑定（Python 示例）：
+
+```python
+import sqlite3, pathlib, re
+
+conn = sqlite3.connect("novels/<slug>/novel.db")
+for n in (1, 2, 3):
+    txt = pathlib.Path(f"novels/<slug>/chapters/ch{n:03d}.txt").read_text(encoding="utf-8")
+    han = len(re.findall(r"[\u4e00-\u9fff]", txt))
+    conn.execute(
+        "INSERT INTO chapters (novel_id, chapter_number, title, summary, content, word_count) "
+        "VALUES (?, ?, ?, ?, ?, ?)",
+        (novel_id, n, title, summary, txt, han),
+    )
+conn.commit()
+
+# 校验：必须是 text。若输出 blob，说明上面用错了方式
+# sqlite3 novels/<slug>/novel.db "select typeof(content), length(content) from chapters;"
+```
+
+`word_count` 按**汉字数**填（`[\u4e00-\u9fff]`），不是字节数，也不是含标点的总字符数。
+
 校验：
 
 ```
