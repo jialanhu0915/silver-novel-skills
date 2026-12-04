@@ -343,16 +343,23 @@ Chapter X: 关键事件
 | 初识 | Acquaintance | 初次见面 | 相遇 |
 | 好感 | Liking | 产生好感 | 相识 |
 | 暧昧 | Ambiguous | 暧昧期 | 暧昧 |
-| 误会 | Misunderstanding | 产生误会/冲突 | 暧昧 |
-| 澄清 | Clarification | 误会解除 | 暧昧 |
+| 误会 | Misunderstanding | 产生误会/冲突 | — |
+| 澄清 | Clarification | 误会解除 | — |
 | 确认 | Confirmed | 确认关系 | 确认 |
 | 升温 | Deepening | 感情升温 | 磨合 |
 | 稳定 | Stable | 关系稳定 | 磨合 |
 | 升华 | Transcending | 感情升华 | 升华 |
 
-> **入库值只看最后一列。** `chapters.relationship_stage` 与 `romance_lines.current_stage` 只接受
-> 相遇 / 相识 / 暧昧 / 确认 / 磨合 / 升华 这 6 个值。左边 10 个阶段是写作时的叙事粒度，
-> 便于控制节奏（有「误会/澄清」这类细分），但**任何情况下都不要把左列写进数据库**。
+> **入库值只看最后一列，且只升不降。**
+> `chapters.relationship_stage` 与 `romance_lines.current_stage` 只接受
+> 相遇 / 相识 / 暧昧 / 确认 / 磨合 / 升华 这 6 个值。
+>
+> - 取「双方**已实际达到的最高阶段**」。已确认关系的一对吵架、误会、冷战，**阶段仍然是确认**——
+>   那不是阶段倒退，是事件。
+> - **误会 / 澄清 在左列是叙事刻度，在数据库里是事件。** 误会、澄清、分手、复合这类有始有终的事
+>   写 `relationship_events`（`event_type` / `event_desc` / `old_state` / `new_state`），
+>   **不改 `current_stage`**。
+> - 「—」表示该行不对应任何入库值。
 
 ---
 

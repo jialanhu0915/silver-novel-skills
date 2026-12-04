@@ -367,7 +367,7 @@ def check_romance_stage_enum() -> None:
                 if idx >= len(cells):
                     continue
                 cell = cells[idx]
-                if not cell or set(cell) <= set("-: "):
+                if not cell or set(cell) <= set("-:—– "):
                     continue
                 if cell not in canon:
                     add("P1", "romance-stage", f"{rel(p)}:{j + 1}", f"入库值「{cell}」不在 6 个权威值内")
