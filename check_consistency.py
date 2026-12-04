@@ -333,6 +333,32 @@ def check_reflection_types() -> None:
             add("P1", "feedback-type", "shared/database/schema.sql", f"feedback_type 缺维度键：{sorted(missing)}")
 
 
+def check_review_coverage() -> None:
+    """review_flow 必须为每个同类评测 Agent 写一步（否则输出槽位永远填不上）。
+
+    题材专属 Agent（宇宙恐怖/DND/BL/GL）允许条件触发，但名字必须出现。
+    """
+    shared = {f.stem for f in (ROOT / "shared/agents/review").glob("*.md") if f.name != "INDEX.md"}
+    for branch in ("male", "female"):
+        flow = ROOT / branch / "prompts" / "review_flow.md"
+        if not flow.exists():
+            continue
+        own_dir = ROOT / branch / "agents/review"
+        own = {f.stem for f in own_dir.glob("*.md") if f.name != "INDEX.md"} if own_dir.exists() else set()
+
+        text = flow.read_text(encoding="utf-8")
+
+        def to_snake(name: str) -> str:
+            s = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", name)
+            return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s).lower()
+
+        named = {to_snake(n) for n in re.findall(r"\b([A-Z][A-Za-z]*(?:Checker|Judge|Agent|Critic|Hunter|Auditor|Evaluator))\b", text)}
+        named |= set(re.findall(r"\b([a-z_]+_(?:judge|checker|critic|agent|hunter|auditor|evaluator))\b", text))
+        missing = sorted((shared | own) - named)
+        if missing:
+            add("P1", "review-coverage", rel(flow), f"这些评测 Agent 在流程里没有任何一步：{', '.join(missing)}")
+
+
 def check_agent_refs() -> None:
     """review_flow 里点名的 XxxChecker/Judge/Agent 必须有对应的 .md 文件。"""
     stems = set()
@@ -612,7 +638,7 @@ def check_fence_heading_only() -> None:
 
 
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment, check_write_symmetry, check_fence_heading_only):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_review_coverage, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment, check_write_symmetry, check_fence_heading_only):
         fn()
 
     if not violations:
