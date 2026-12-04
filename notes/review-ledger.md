@@ -235,7 +235,7 @@ python check_consistency.py        # 期望 VIOLATIONS: 0
 
 ```bash
 mkdir -p /tmp/n && cd /tmp/n
-sqlite3 novels/a/novel.db < <skill>/shared/database/schema.sql
+sqlite3 novels/a/novel.db ".read <skill>/shared/database/schema.sql"
 sqlite3 novels/a/novel.db ".tables"   # 期望 23 张表，退出码 0
 ```
 

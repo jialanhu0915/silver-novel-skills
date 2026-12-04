@@ -21,10 +21,19 @@ novels/<slug>/chapters/     ← 正文 chNNN.txt
 
 ```
 mkdir -p novels/<slug>/chapters
-sqlite3 novels/<slug>/novel.db < <skill>/shared/database/schema.sql
+sqlite3 novels/<slug>/novel.db ".read <skill>/shared/database/schema.sql"
 ```
 
 `<skill>` = 本 Skill 根目录（`SKILL.md` 所在目录）。
+
+**两条环境纪律：**
+
+1. **先 `cd` 到工作根目录**（放 `novels/` 的那一层）。上面的路径都是相对的，在别的地方执行
+   会把 `novel.db` 建到当前目录去，而且不会报错。
+2. **用 `".read ..."` 加载，不要用 `<` 重定向。** `sqlite3 db < schema.sql` 在 PowerShell 下
+   直接失败（`<` 是保留符号，报 `The '<' operator is reserved for future use`），
+   在 cmd 下也不可用。`.read` 在 bash / PowerShell / cmd 下都能跑。
+3. `mkdir -p` 是 POSIX 写法；PowerShell 用 `New-Item -ItemType Directory -Path novels/<slug>/chapters -Force`。
 **必须先建目录**：sqlite3 不会创建父目录，目录不存在时会报 `unable to open database file` 并返回退出码 1。
 目录就绪后，建库命令应无输出、退出码 0。
 
