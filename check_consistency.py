@@ -333,6 +333,23 @@ def check_reflection_types() -> None:
             add("P1", "feedback-type", "shared/database/schema.sql", f"feedback_type 缺维度键：{sorted(missing)}")
 
 
+def check_dialogue_metric() -> None:
+    """对话占比阈值必须与 description_quality_agent 同口径：字数，不是行数。
+
+    这条曾经写错过一次（chapter_flow 写「对话行占比」，评测判「对话字数占比」），
+    导致照文档自查的人量出完全不同的数字。
+    """
+    for p in md_files():
+        if is_history(p):
+            continue
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if "40%" not in line or "对话" not in line:
+                continue
+            if "对话行占比" in line:
+                add("P1", "dialogue-metric", f"{rel(p)}:{lineno}",
+                    "对话占比阈值写成了「行占比」，评测口径是「对话字数 ÷ 总字数」")
+
+
 def check_review_coverage() -> None:
     """review_flow 必须为每个同类评测 Agent 写一步（否则输出槽位永远填不上）。
 
@@ -638,7 +655,7 @@ def check_fence_heading_only() -> None:
 
 
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_review_coverage, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment, check_write_symmetry, check_fence_heading_only):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_review_coverage, check_dialogue_metric, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment, check_write_symmetry, check_fence_heading_only):
         fn()
 
     if not violations:
