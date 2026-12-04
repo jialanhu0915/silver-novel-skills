@@ -13,7 +13,7 @@ description: Use when user wants to create AI-assisted web novels, including mal
 
 ## 最短路径（先看这里，别多读）
 
-本 Skill 有 99 个文件，但**任何一次任务只需要其中一小部分**。按下表读，不要"顺手都读了"。
+本 Skill 文件不少，但**任何一次任务只需要其中一小部分**。按下表读，不要“顺手都读了”。
 
 | 场景 | 内容文件 | INDEX 中介 | 合计 |
 |------|----------|-----------|------|
