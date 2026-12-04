@@ -333,6 +333,46 @@ def check_reflection_types() -> None:
             add("P1", "feedback-type", "shared/database/schema.sql", f"feedback_type 缺维度键：{sorted(missing)}")
 
 
+def check_romance_stage_enum() -> None:
+    """凡涉及把关系阶段写进数据库的地方，必须列出全部 6 个权威值。
+
+    曾经有三套词表并存：入库用的 6 值、叙事用的 10 值、快穿问卷用的 6 值，
+    互不相通。现在后两套都必须给出到 6 值的映射，此检查兜底防回退。
+    """
+    canon = ["相遇", "相识", "暧昧", "确认", "磨合", "升华"]
+    for p in md_files():
+        if is_history(p):
+            continue
+        t = p.read_text(encoding="utf-8")
+        if not ("relationship_stage" in t or "current_stage" in t or "恋爱进度" in t):
+            continue
+        miss = [c for c in canon if c not in t]
+        if miss:
+            add("P1", "romance-stage", rel(p), f"涉及关系阶段入库但缺权威值：{', '.join(miss)}")
+
+        # 「入库值」列里每一格都必须是 6 个权威值之一——只查存在性挡不住写错列
+        lines = t.splitlines()
+        for i, line in enumerate(lines):
+            if "入库值" not in line or not line.lstrip().startswith("|"):
+                continue
+            cols = [c.strip() for c in line.strip().strip("|").split("|")]
+            idx = next((j for j, c in enumerate(cols) if "入库值" in c), None)
+            if idx is None:
+                continue
+            for j in range(i + 1, len(lines)):
+                row = lines[j].strip()
+                if not row.startswith("|"):
+                    break
+                cells = [c.strip() for c in row.strip("|").split("|")]
+                if idx >= len(cells):
+                    continue
+                cell = cells[idx]
+                if not cell or set(cell) <= set("-: "):
+                    continue
+                if cell not in canon:
+                    add("P1", "romance-stage", f"{rel(p)}:{j + 1}", f"入库值「{cell}」不在 6 个权威值内")
+
+
 def check_dialogue_metric() -> None:
     """对话占比阈值必须与 description_quality_agent 同口径：字数，不是行数。
 
@@ -655,7 +695,7 @@ def check_fence_heading_only() -> None:
 
 
 def main() -> int:
-    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_review_coverage, check_dialogue_metric, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment, check_write_symmetry, check_fence_heading_only):
+    for fn in (check_frontmatter, check_index, check_refs, check_fences, check_schema_ref, check_claims, check_review_contract, check_genre_lists, check_readme_sync, check_table_columns, check_reflection_types, check_agent_refs, check_review_coverage, check_romance_stage_enum, check_dialogue_metric, check_bare_md_refs, check_control_chars, check_column_predicates, check_scene_menus, check_framework_types, check_join_columns, check_write_templates, check_schema_executes, check_legacy_tokens, check_orphan_fragment, check_write_symmetry, check_fence_heading_only):
         fn()
 
     if not violations:
