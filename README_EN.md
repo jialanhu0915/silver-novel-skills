@@ -9,6 +9,43 @@ AI-powered novel writing system with full support for male-oriented and female-o
 
 ---
 
+## Measured Results
+
+**It reaches an ordinary commercial web-novel standard, but only within the scope stated below.** These are test records, not promises.
+
+### What is demonstrated
+
+| Item | Evidence |
+|---|---|
+| **First chapter** | Several single-pass drafts were retold by a reader who could state the question the opening set up, the choice in the middle that changed the outcome, and how the ending paid it off |
+| **Complete short story** | A three-chapter male-oriented story and a three-chapter female-oriented one were written end to end; the reader judged both closed loops, and no chapter re-used the previous chapter's move |
+| **Quantified targets** | 2000–3500 Chinese characters, dialogue by character count ≤40%, actions ≥3 per 1000 characters, physical reactions ≥2 — all drafts met these |
+| **Against no skill at all** | Same model, same prompt: without the skill, 1133 characters and 1 physical reaction (two failures); with it, 2563 characters and 3 (both pass) |
+
+Reader's remark on the male-oriented ending:
+
+> “By afternoon, two dogs begging for fried cakes were lying on the warm bricks of the Ge family shop.”
+> It was those bricks that were cold at the start. A dog willing to lie there convinces me the south well is
+> fixed far better than an official praising Cen Ye in public.
+
+### What is not verified
+
+- **Only two genres were tested end to end** (xuanhuan and historical romance); the other 19 received structural checks only
+- **Small, non-blind samples**: two to three drafts per arm, and the evaluating session knew which version produced which
+- **One model only** (`gpt-6.2-sol`)
+- **Sameness persists**: drafts of the same prompt reach highly similar solutions, and editing the documents does not change that
+- **No retention or subscription data**
+
+### An honest comparison
+
+Current version against the previous release (`95254f1`), three drafts each on the same prompt: no measurable
+difference in length, dialogue ratio, action density, physical reactions or ending device. What the current
+version contributes is **removal of rules that misled the writer** — a requirement to stop and wait for
+confirmation, contradictory length ceilings, one score band described two incompatible ways — and **a smaller
+repository** (660.3 down to 638.6 KiB), not better writing.
+
+---
+
 ## Features
 
 ### Dual System Support
